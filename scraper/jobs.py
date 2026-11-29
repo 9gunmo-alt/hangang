@@ -25,6 +25,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 API = "https://api.github.com"
 POLL = 15          # 초
 MAX_AGE_H = 6      # 이보다 오래된 요청은 건너뜀 (노트북이 오래 꺼져 있었을 때 옛날 수정이 덮어쓰지 않게)
+BEAT = 15 * 60     # 15분마다 '봇 살아 있음'(status.json) → 프로그램 왼쪽 아래에 표시
+DONE_PATH = os.path.join(HERE, "jobs_done.json")   # 이미 처리한 요청 (같은 요청을 두 번 실행하지 않게)
+STARTED = datetime.now().isoformat(timespec="seconds")
+
+
+def _load_done():
+    try:
+        with open(DONE_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def _save_done(d):
+    try:
+        keep = dict(sorted(d.items())[-300:])        # 최근 300건만
+        tmp = DONE_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(keep, f, ensure_ascii=False)
+        os.replace(tmp, DONE_PATH)
+    except Exception:
+        pass
 
 
 def _cfg():
@@ -243,6 +265,26 @@ class JobRunner(threading.Thread):
         self.bot, self.log = bot, log
         self.etag = None
         self.warned = False
+        self.done = _load_done()
+        self.last_beat = 0.0
+        self.last_err = ""
+        self.handled = 0
+
+    def beat(self):
+        """15분마다 hangang-data/status.json 에 '살아 있음' 기록."""
+        cfg = _cfg()
+        if not cfg or time.time() - self.last_beat < BEAT:
+            return
+        self.last_beat = time.time()
+        ls = getattr(self.bot, "LAST_STOCK", 0) or 0
+        st = {"at": datetime.now().isoformat(timespec="seconds"), "host": os.environ.get("COMPUTERNAME", ""),
+              "started": STARTED, "handled": self.handled, "last_error": self.last_err,
+              "stock_at": datetime.fromtimestamp(ls).isoformat(timespec="minutes") if ls else ""}
+        try:
+            _GH(cfg["token"]).put(cfg["dataRepo"], "status.json", st, "봇 상태")
+        except Exception as e:
+            self.last_beat = time.time() - BEAT + 120     # 실패하면 2분 뒤 다시
+            self.log("봇 상태 올리기 실패:", str(e)[:120])
 
     def once(self):
         cfg = _cfg()
@@ -265,13 +307,20 @@ class JobRunner(threading.Thread):
                 continue
             job = json.loads(base64.b64decode(jr.json()["content"]).decode("utf-8"))
             jid = job.get("id") or f["name"][:-5]
-            self.log(f"재고 작업 받음: {job.get('type')} · {job.get('machine')}")
-            try:
-                res = process(self.bot, job)
-            except Exception as e:
-                res = {"ok": False, "msg": str(e)[:200]}
-                self.log("재고 작업 오류:", traceback.format_exc()[-400:])
-            res.update({"id": jid, "type": job.get("type"), "machine": job.get("machine"), "done_at": datetime.now().isoformat(timespec="seconds")})
+            if jid in self.done:
+                # 기계에는 이미 반영했는데 결과 올리기/요청 지우기가 중간에 끊겼던 것 → 다시 실행하지 않고 결과만 다시 보냄
+                res = self.done[jid]
+                self.log(f"이미 처리한 요청이라 결과만 다시 보냄: {job.get('type')} · {job.get('machine')}")
+            else:
+                self.log(f"재고 작업 받음: {job.get('type')} · {job.get('machine')}")
+                try:
+                    res = process(self.bot, job)
+                except Exception as e:
+                    res = {"ok": False, "msg": str(e)[:200]}
+                    self.last_err = datetime.now().strftime("%m/%d %H:%M ") + str(e)[:120]
+                    self.log("재고 작업 오류:", traceback.format_exc()[-400:])
+                res.update({"id": jid, "type": job.get("type"), "machine": job.get("machine"), "done_at": datetime.now().isoformat(timespec="seconds")})
+                self.done[jid] = res; _save_done(self.done); self.handled += 1   # 기계 작업 끝나자마자 기록
             gh.put(repo, f"results/{jid}.json", res, f"재고 작업 결과 {job.get('type')} {job.get('machine')}")
             gh.delete(repo, f"jobs/{f['name']}", jr.json()["sha"], "재고 작업 처리함")
             self.etag = None
@@ -283,7 +332,12 @@ class JobRunner(threading.Thread):
             try:
                 self.once()
             except Exception as e:
+                self.last_err = datetime.now().strftime("%m/%d %H:%M ") + str(e)[:120]
                 self.log("재고 작업 확인 실패:", str(e)[:160])
+            try:
+                self.beat()
+            except Exception:
+                pass
             time.sleep(POLL)
 
 

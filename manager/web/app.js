@@ -67,7 +67,7 @@ const S = {
   view: 'overview', month: CUR, months: [CUR],
   data: { daily: {}, stock: {}, machines: MACH_ORDER.slice(), platforms: {}, generated_at: '' }, status: {},
   coupang: [], checked: new Set(), expenses: [], settings: {}, snaps: {},
-  sel: null, cat: 'all', q: '', stf: '라면1', pending: {}, crawling: false, crawlPages: 0, crawlAdded: 0,
+  sel: null, cat: 'all', q: '', stf: '라면1', stab: 'day', rankM: 'all', pending: {}, crawling: false, crawlPages: 0, crawlAdded: 0,
   undo: null, savedAt: '', cpOpen: false, meta: {}, jobs: {}, cfg: {},
 };
 
@@ -227,7 +227,11 @@ function renderSide() {
   const me = S.meta || {};
   const gen = me.generated_at ? me.generated_at.replace('T', ' ').slice(5, 16).replace('-', '/') : '';
   const ago = me.generated_at ? Math.round((Date.now() - new Date(me.generated_at).getTime()) / 60000) : null;
-  const stale = ago != null && ago > 30;
+  const agoTxt = (m) => (m < 1 ? '방금' : m < 60 ? m + '분 전' : m < 1440 ? Math.round(m / 60) + '시간 전' : Math.round(m / 1440) + '일 전');
+  // 노트북 봇이 15분마다 보내는 '살아 있음' 신호가 있으면 그걸로 판단 (판매가 없는 밤에도 정확)
+  const bot = me.bot || {}, botAgo = bot.at ? Math.round((Date.now() - new Date(bot.at).getTime()) / 60000) : null;
+  const hasBeat = botAgo != null, alive = hasBeat && botAgo <= 40;
+  const stale = hasBeat ? !alive : (ago != null && ago > 30);
   const dot = me.err ? 'var(--neg)' : stale ? '#e8890c' : 'var(--pos)';
   $('#side').innerHTML = `
     <div class="sh">매장</div>${item('overview', '개요')}${item('sales', '매출')}
@@ -235,9 +239,10 @@ function renderSide() {
     <div class="sh">재고</div>${item('stock', '재고 현황', low ? '부족 ' + low : '')}
     <div class="sh">보고서</div>${item('report', '월별 손익')}
     <div style="margin-top:auto;padding:10px 6px 4px;border-top:1px solid var(--line2);font-size:11px;line-height:1.7" class="mu">
-      <div style="display:flex;align-items:center;gap:6px;color:var(--tx2);font-weight:600"><span class="dot" style="background:${dot}"></span>${me.configured === false ? 'GitHub 연결 필요' : '노트북 봇 데이터'}</div>
-      <div>${me.err ? '<span class="neg">' + esc(me.err) + '</span>' : gen ? gen + ' 기준' + (ago != null ? ' (' + (ago < 1 ? '방금' : ago < 60 ? ago + '분 전' : Math.round(ago / 60) + '시간 전') + ')' : '') : '불러오는 중…'}</div>
-      ${stale && !me.err ? '<div class="warn">노트북 봇이 꺼져 있는지 확인해 주세요</div>' : ''}
+      <div style="display:flex;align-items:center;gap:6px;color:var(--tx2);font-weight:600"${bot.last_error ? ` title="${esc('봇 마지막 오류: ' + bot.last_error)}"` : ''}><span class="dot" style="background:${dot}"></span>${me.configured === false ? 'GitHub 연결 필요' : hasBeat ? (alive ? '노트북 봇 정상' : '노트북 봇 응답 없음') : '노트북 봇 데이터'}</div>
+      ${hasBeat && !me.err ? `<div>${alive ? agoTxt(botAgo) + ' 확인' : '마지막 신호 ' + agoTxt(botAgo)}</div>` : ''}
+      <div>${me.err ? '<span class="neg">' + esc(me.err) + '</span>' : gen ? (hasBeat ? '매출·재고 ' : '') + gen + ' 기준' + (!hasBeat && ago != null ? ' (' + agoTxt(ago) + ')' : '') : '불러오는 중…'}</div>
+      ${stale && !me.err ? `<div class="warn">${hasBeat ? '노트북이 꺼졌거나 인터넷이 끊겼는지 확인해 주세요' : '노트북 봇이 꺼져 있는지 확인해 주세요'}</div>` : ''}
       <button type="button" class="tb soft" style="margin-top:6px;width:100%" data-act="runNow">${svg('refresh', 13)}지금 새로고침</button>
     </div>
     ${item('settings', '설정')}`;
@@ -246,7 +251,7 @@ function renderToolbar() {
   const i = S.months.indexOf(S.month);
   $('#mLabel').textContent = mLabel(S.month);
   $('#mPrev').disabled = i <= 0; $('#mNext').disabled = i >= S.months.length - 1;
-  $('#tbTitle').textContent = { overview: '개요', sales: '매출 — 날짜별', exp: '지출 장부', stock: '재고 현황', report: '월별 손익', settings: '설정' }[S.view];
+  $('#tbTitle').textContent = { overview: '개요', sales: S.stab === 'rank' ? '매출 — 상품 순위' : '매출 — 날짜별', exp: '지출 장부', stock: '재고 현황', report: '월별 손익', settings: '설정' }[S.view];
   const add = $('#btnAdd');
   add.hidden = !(S.view === 'exp' || S.view === 'overview');
   $('#btnCoupangLabel').textContent = S.crawling ? `가져오는 중 · ${S.crawlPages}페이지 (중지)` : '쿠팡 가져오기';
@@ -266,6 +271,28 @@ function barsHtml(t, h, clickable) {
   const m = num(t.key.slice(5));
   return `<div class="bars" style="height:${h}px">${out}</div><div class="xl"><span>${m}/1</span><span>${m}/10</span><span>${m}/20</span><span>${m}/${t.dim}</span></div>`;
 }
+/* 오늘 한눈에: 오늘 지금까지 매출 vs 어제 하루 매출 (같은 시간끼리가 아니라 어제 전체와 비교) */
+function daySales(ymd) {
+  const day = S.data.daily[ymd] || {}, by = {};
+  let total = 0;
+  Object.keys(day).forEach((m) => { const v = day[m].v || 0; by[m] = v; total += v; });
+  return { total, by };
+}
+function todayHtml() {
+  const y = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - 1);
+  const td = daySales(TODAY), yd = daySales(ymdOf(y));
+  const diff = td.total - yd.total, dp = yd.total ? diff / yd.total * 100 : null;
+  const gen = S.data.generated_at ? String(S.data.generated_at).slice(11, 16) : '';
+  const card = (m) => {
+    const out = stockOf(m).filter((s) => s.qty <= 0).length;
+    return `<button type="button" class="box tdm" data-act="goMach" data-m="${esc(m)}" title="${esc(m)} 재고 보기"><div class="k">${esc(m)}</div><div class="kv" style="font-size:17px">${won(td.by[m] || 0)}</div><div class="ks">어제 ${won(yd.by[m] || 0)}</div><div class="ks" style="margin-top:2px;font-weight:700;color:${out ? 'var(--neg)' : 'var(--pos)'}">${out ? '품절 ' + out + '개' : '품절 없음'}</div></button>`;
+  };
+  return `<div class="tdrow">
+      <div class="box" style="border-color:#c9dcf7;background:#f5f9ff"><div class="k">오늘 매출${gen ? ' · ' + gen + ' 기준' : ''}</div><div class="kv" style="font-size:26px">${won(td.total)}</div>
+        <div class="ks">어제 ${won(yd.total)} ${dp != null ? `<b class="${diff >= 0 ? 'pos' : 'neg'}">${diff >= 0 ? '▲' : '▼'} ${won(Math.abs(diff))} (${Math.abs(dp).toFixed(0)}%)</b>` : ''}</div></div>
+      ${MACH_ORDER.map(card).join('')}
+    </div>`;
+}
 function renderOverview() {
   const t = totals(S.month), prev = S.months.includes(prevKey(S.month)) ? totals(prevKey(S.month)) : null;
   const avg = t.sales / t.elapsed;
@@ -273,6 +300,7 @@ function renderOverview() {
   const ms = machinesOf().filter((m) => t.byMach[m] || MACH_ORDER.includes(m));
   const low = allLow().slice(0, 8);
   $('#content').innerHTML = `<div class="pane"><div class="pad">
+    ${t.isCur ? todayHtml() : ''}
     <div class="grid3">
       <div class="box"><div class="k">매출</div><div class="kv">${won(t.sales)}</div><div class="ks">하루 평균 ${won(avg)}${prev ? ' · 전월 ' + won(prev.sales / prev.elapsed) : ''}</div></div>
       <div class="box"><div class="k">지출</div><div class="kv">${won(t.exp)}</div><div class="ks">쿠팡 ${won(t.byCat.coupang)} · 그 외 ${won(t.exp - t.byCat.coupang)}</div></div>
@@ -294,7 +322,48 @@ function renderOverview() {
 }
 
 /* ───────── 화면: 매출 ───────── */
+const salesTabs = () => `<div class="seg">${[['day', '날짜별'], ['rank', '상품 순위']].map(([k, l]) => `<button type="button" class="${S.stab === k ? 'on' : ''}" data-act="stab" data-k="${k}">${l}</button>`).join('')}</div>`;
+
+/* 상품 순위: 고른 달에 많이 팔린 상품 + 지금 기계에 있는데 최근 30일 거의 안 팔린 상품 */
+function prodCounts(fromYmd, toYmd) {
+  const out = {};
+  Object.keys(S.data.daily).forEach((d) => {
+    if (d < fromYmd || d > toYmd) return;
+    const day = S.data.daily[d];
+    Object.keys(day).forEach((m) => {
+      const p = day[m].p || {};
+      Object.keys(p).forEach((name) => { const k = m + '\u0001' + name; const o = out[k] || (out[k] = { machine: m, product: name, c: 0, v: 0 }); o.c += p[name].c || 0; o.v += p[name].v || 0; });
+    });
+  });
+  return out;
+}
+function renderRank() {
+  const t = totals(S.month), m = S.rankM, q = S.q.trim().toLowerCase();
+  const from = t.key + '-01', to = t.key + '-' + pad(t.upto);
+  const all = Object.values(prodCounts(from, to)).filter((x) => (m === 'all' || x.machine === m) && x.c > 0 && (!q || x.product.toLowerCase().includes(q)));
+  const top = all.sort((a, b) => b.c - a.c || b.v - a.v).slice(0, 15), mx = Math.max(1, ...top.map((x) => x.c));
+  const totC = all.reduce((a, x) => a + x.c, 0);
+  const d30 = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - 29);
+  const recent = prodCounts(ymdOf(d30), TODAY);
+  const slow = (m === 'all' ? MACH_ORDER : [m]).flatMap((mm) => (S.data.stock[mm] || []).map((it) => ({ machine: mm, product: it.product, qty: it.qty, c: (recent[mm + '\u0001' + it.product] || {}).c || 0 })))
+    .filter((x) => x.c <= 2 && (!q || x.product.toLowerCase().includes(q))).sort((a, b) => a.c - b.c || a.product.localeCompare(b.product, 'ko'));
+  const mseg = `<div class="seg">${['all'].concat(MACH_ORDER).map((k) => `<button type="button" class="${m === k ? 'on' : ''}" data-act="rankM" data-m="${esc(k)}">${k === 'all' ? '전체' : esc(k)}</button>`).join('')}</div>`;
+  $('#content').innerHTML = `
+    <div class="subbar">${salesTabs()}${mseg}<span class="mu" style="margin-left:auto;font-size:11px">${mLabel(t.key)} ${t.isCur ? '1일~오늘' : '한 달'} · 판매 개수 순</span></div>
+    <div class="pane"><div class="pad rankgrid">
+      <div class="box" style="padding:0;overflow:hidden">
+        <div class="th" style="grid-template-columns:34px minmax(0,1.3fr) 60px minmax(0,1fr) 60px 90px"><span class="r">#</span><span>많이 팔린 상품</span><span>기계</span><span></span><span class="r">개수</span><span class="r">매출</span></div>
+        ${top.length ? top.map((x, i) => `<div class="tr" style="grid-template-columns:34px minmax(0,1.3fr) 60px minmax(0,1fr) 60px 90px"><b class="r" style="display:flex;color:${i < 3 ? 'var(--ac)' : 'var(--mu)'}">${i + 1}</b><b class="ell">${esc(x.product)}</b><span class="mu">${esc(x.machine)}</span><span style="display:flex;align-items:center;padding:0 6px"><span class="rbar"><i style="width:${Math.round(x.c / mx * 100)}%"></i></span></span><b class="r" style="display:flex">${x.c}개</b><span class="r" style="display:flex">${fmt(x.v)}</span></div>`).join('') : '<div class="empty" style="padding:28px">이 기간 판매 기록이 없어요</div>'}
+      </div>
+      <div class="box" style="padding:0;overflow:hidden;align-self:start">
+        <div class="th" style="grid-template-columns:minmax(0,1fr) 48px 56px 48px"><span>안 팔린 상품 · 최근 30일</span><span>기계</span><span class="r">남음</span><span class="r">판매</span></div>
+        ${slow.length ? slow.map((x) => `<div class="tr" style="grid-template-columns:minmax(0,1fr) 48px 56px 48px"><span class="ell"><button type="button" class="rb" data-act="goMach" data-m="${esc(x.machine)}" title="${esc(x.machine)} 재고 보기">${esc(x.product)}</button></span><span class="mu" style="font-size:11px">${esc(x.machine)}</span><span class="r mu" style="display:flex">${x.qty}개</span><b class="r" style="display:flex;color:${x.c === 0 ? 'var(--neg)' : 'var(--warn, #b25e00)'}">${x.c}개</b></div>`).join('') : '<div class="empty" style="padding:24px">최근 30일 2개 이하로 팔린 상품이 없어요</div>'}
+      </div>
+    </div></div>`;
+  setStatus(mLabel(t.key) + ' · 상품 ' + all.length + '개 팔림', '판매 ' + fmt(totC) + '개 · 안 팔리는 상품 ' + slow.length + '개');
+}
 function renderSales() {
+  if (S.stab === 'rank') return renderRank();
   const t = totals(S.month), pk = prevKey(S.month), prev = S.months.includes(pk) ? totals(pk) : null;
   const avg = t.sales / t.elapsed, pavg = prev ? prev.sales / prev.elapsed : null, d = pavg ? (avg - pavg) / pavg * 100 : null;
   const mx = Math.max(0, ...t.byDay.slice(0, t.upto)), bi = t.byDay.indexOf(mx);
@@ -307,6 +376,7 @@ function renderSales() {
   }
   const last = t.upto - 1;
   $('#content').innerHTML = `
+    <div class="subbar">${salesTabs()}</div>
     <div style="flex-shrink:0;padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)">
       <div class="grid4">
         <div class="box"><div class="k">${mShort(t.key)} 매출</div><div class="kv">${won(t.sales)}</div><div class="ks">${t.upto}일${t.isCur ? '치 (오늘 포함)' : ' 전체'}</div></div>
@@ -517,7 +587,7 @@ function renderIns() {
         <span class="mu">매출</span><b class="r">${won(t.sales)}</b><span class="mu">쿠팡 발주</span><b class="r">${won(t.byCat.coupang)}</b><span class="mu">그 외 지출</span><b class="r">${won(t.exp - t.byCat.coupang)}</b>
         <span style="border-top:1px solid var(--line);padding-top:8px;font-weight:700">순이익</span><b class="r pos" style="border-top:1px solid var(--line);padding-top:8px">${won(t.profit)}</b></div>
       ${cats.length ? '<div class="fl" style="margin-top:4px">지출 구성</div>' + cats.map((k) => { const v = k === 'repair' ? t.byCat.supply + t.byCat.repair : t.byCat[k]; return `<div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:3px 0"><span class="dot" style="background:${CATS[k].color}"></span>${CATS[k].label}<span class="mu">${pct(v, t.exp)}</span><b style="margin-left:auto">${won(v)}</b></div>` + (k === 'coupang' && nf ? `<div style="display:flex;gap:8px;font-size:11px;padding:0 0 3px 16px;color:${NONFOOD_COLOR}">└ 그중 소모품<b style="margin-left:auto">${won(nf)}</b></div>` : ''); }).join('') : ''}
-      <div class="mu" style="font-size:11px;line-height:1.6;margin-top:4px">${{ overview: '왼쪽에서 화면을 고르고, 위쪽 ‹ › 로 달을 바꿔요.', sales: '날짜를 누르면 그날 기계별 매출이 여기 떠요.', exp: '표에서 지출을 누르면 여기서 고칠 수 있어요.', stock: '상품 이름을 누르면 자세히 볼 수 있어요. 수량·가격을 바꾸고 [기계에 반영]을 누르면 노트북 봇이 실제 기계에 넣어요 (30초~1분).', report: '지출을 고치면 손익이 바로 다시 계산돼요.', settings: '' }[S.view]}</div></div>`;
+      <div class="mu" style="font-size:11px;line-height:1.6;margin-top:4px">${{ overview: '왼쪽에서 화면을 고르고, 위쪽 ‹ › 로 달을 바꿔요.', sales: S.stab === 'rank' ? '오른쪽 목록은 지금 기계에 있는데 최근 30일 2개 이하로 팔린 상품이에요. 누르면 재고 현황으로 가요.' : '날짜를 누르면 그날 기계별 매출이 여기 떠요.', exp: '표에서 지출을 누르면 여기서 고칠 수 있어요.', stock: '상품 이름을 누르면 자세히 볼 수 있어요. 수량·가격을 바꾸고 [기계에 반영]을 누르면 노트북 봇이 실제 기계에 넣어요 (30초~1분).', report: '지출을 고치면 손익이 바로 다시 계산돼요.', settings: '' }[S.view]}</div></div>`;
   }
   $('#ins').innerHTML = h;
 }
@@ -562,8 +632,11 @@ const ACT = {
   go: (d) => { S.view = d.v; S.sel = null; render(); },
   goDay: (d) => { S.view = 'sales'; S.sel = num(d.d); render(); },
   pickDay: (d) => { S.sel = S.sel === num(d.d) ? null : num(d.d); render(); },
+  goMach: (d) => { S.view = 'stock'; S.stf = d.m; S.sel = null; render(); },
   goStock: (d) => { S.view = 'stock'; S.stf = d.m; S.sel = num(d.i); render(); },
   cat: (d) => { S.cat = d.c; render(); },
+  stab: (d) => { S.stab = d.k; S.sel = null; render(); },
+  rankM: (d) => { S.rankM = d.m; render(); },
   stf: (d) => { S.stf = d.m; S.sel = null; render(); },
   pickExp: (d) => { S.sel = d.id; render(); },
   pickStock: (d) => { S.sel = num(d.i); render(); },
@@ -684,7 +757,7 @@ document.addEventListener('focusin', (e) => { if (e.target && e.target.dataset &
 
 $('#mPrev').onclick = () => { const i = S.months.indexOf(S.month); if (i > 0) { S.month = S.months[i - 1]; if (S.view !== 'stock') S.sel = null; render(); } };
 $('#mNext').onclick = () => { const i = S.months.indexOf(S.month); if (i < S.months.length - 1) { S.month = S.months[i + 1]; if (S.view !== 'stock') S.sel = null; render(); } };
-$('#q').oninput = (e) => { S.q = e.target.value; if (S.view === 'exp' || S.view === 'stock') { ({ exp: renderExp, stock: renderStock })[S.view](); } };
+$('#q').oninput = (e) => { S.q = e.target.value; if (S.view === 'exp' || S.view === 'stock') { ({ exp: renderExp, stock: renderStock })[S.view](); } else if (S.view === 'sales' && S.stab === 'rank') renderRank(); };
 $('#btnAdd').onclick = () => {
   const day = S.month === CUR ? TODAY : S.month + '-' + pad(dimOf(S.month));
   const e = { id: newId(), date: day, name: '새 지출', cat: 'fixed', amount: 0, memo: '', include: true };

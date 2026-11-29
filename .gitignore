@@ -5,3 +5,4 @@ manager/build/
 manager/dist/
 manager/*.spec
 manager/__pycache__/
+scraper/jobs_done.json

@@ -157,15 +157,60 @@ def notify(event, data=None):
 SECTIONS = ("coupang_orders", "checked", "expenses", "settings", "snaps")
 LEDGER_PATH = "ledger.json"
 LCACHE = os.path.join(CACHE, "ledger.json")
-L = {"data": {}, "sha": None, "etag": None, "dirty": set(), "last_edit": 0.0, "state": "loading", "err": "", "synced_at": ""}
+L = {"data": {}, "base": {}, "sha": None, "etag": None, "dirty": set(), "last_edit": 0.0, "state": "loading", "err": "", "synced_at": ""}
 L_lock = threading.RLock()
 _c = read_json(LCACHE, {})
 L["data"], L["sha"], L["etag"], L["dirty"] = _c.get("data", {}), _c.get("sha"), _c.get("etag"), set(_c.get("dirty", []))
+L["base"] = _c.get("base", {})     # 마지막으로 GitHub와 맞춘 장부 (두 PC가 동시에 고쳤을 때 합치는 기준)
 
 
 def ledger_cache_save():
     with L_lock:
-        write_json(LCACHE, {"data": L["data"], "sha": L["sha"], "etag": L["etag"], "dirty": sorted(L["dirty"])})
+        write_json(LCACHE, {"data": L["data"], "base": L["base"], "sha": L["sha"], "etag": L["etag"], "dirty": sorted(L["dirty"])})
+
+
+# ── 두 PC가 같은 부분을 동시에 고쳤을 때 '항목 하나하나' 단위로 합치기 ──
+#   내가 고친 항목은 내 것, 내가 안 건드린 항목은 다른 PC 것, 양쪽이 새로 넣은 건 둘 다 남김
+def _ikey(x):
+    if isinstance(x, dict) and x.get("id") is not None:
+        return "id:" + str(x["id"])
+    return "v:" + json.dumps(x, ensure_ascii=False, sort_keys=True)
+
+
+def _pick(has_b, b, has_l, l, has_r, r):
+    """→ (남길지, 값).  b = 예전(마지막으로 맞춘 것), l = 이 PC, r = GitHub(다른 PC)"""
+    if has_l and has_r:
+        return True, (r if has_b and l == b else l)
+    if has_l:                       # 다른 PC가 지웠거나, 내가 새로 넣음
+        return (False, None) if has_b and l == b else (True, l)
+    if has_r:                       # 내가 지웠거나, 다른 PC가 새로 넣음
+        return (False, None) if has_b and r == b else (True, r)
+    return False, None
+
+
+def merge3(b, l, r):
+    if isinstance(l, list) and isinstance(r, list):
+        b = b if isinstance(b, list) else []
+        bm = {_ikey(x): x for x in b}; lm = {_ikey(x): x for x in l}; rm = {_ikey(x): x for x in r}
+        order = [_ikey(x) for x in r] + [_ikey(x) for x in l]
+        out, seen = [], set()
+        for k in order:
+            if k in seen:
+                continue
+            seen.add(k)
+            keep, v = _pick(k in bm, bm.get(k), k in lm, lm.get(k), k in rm, rm.get(k))
+            if keep:
+                out.append(v)
+        return out
+    if isinstance(l, dict) and isinstance(r, dict):
+        b = b if isinstance(b, dict) else {}
+        out = {}
+        for k in list(r.keys()) + [k for k in l.keys() if k not in r]:
+            keep, v = _pick(k in b, b.get(k), k in l, l.get(k), k in r, r.get(k))
+            if keep:
+                out[k] = v
+        return out
+    return l if l is not None else r
 
 
 def sync_state(state, err=""):
@@ -208,10 +253,15 @@ def ledger_pull():
             remote = json.loads(text or "{}")
             changed = False
             for k in SECTIONS:
-                if k in L["dirty"]:
+                if k not in remote:
                     continue
-                if k in remote and remote[k] != L["data"].get(k):
+                if k in L["dirty"]:     # 이 PC에서 아직 못 올린 부분 → 다른 PC가 고친 것과 항목 단위로 합침
+                    merged = merge3(L["base"].get(k), L["data"].get(k), remote[k])
+                    if merged != L["data"].get(k):
+                        L["data"][k] = merged; changed = True
+                elif remote[k] != L["data"].get(k):
                     L["data"][k] = remote[k]; changed = True
+            L["base"] = {k: remote[k] for k in SECTIONS if k in remote}
             L["sha"], L["etag"] = sha, etag
             ledger_cache_save()
     if changed:
@@ -231,6 +281,7 @@ def ledger_push():
             new_sha = GH.put_file(CFG["dataRepo"], LEDGER_PATH, text, sha, "장부 저장 (" + ", ".join(sorted(sending)) + ")")
             with L_lock:
                 L["sha"], L["etag"] = new_sha, None
+                L["base"] = {k: body[k] for k in SECTIONS if k in body}
                 if L["last_edit"] == edit_mark:      # 올리는 동안 또 고친 게 없으면 깨끗
                     L["dirty"] -= sending
                 ledger_cache_save()
@@ -300,6 +351,21 @@ def jobs_check():
     return got
 
 
+# ───────────────────────── 노트북 봇 상태 (hangang-data/status.json) ─────────────────────────
+BOT = {"data": read_json(os.path.join(CACHE, "bot.json"), {}), "etag": None}
+
+
+def bot_status_pull():
+    """노트북 봇이 15분마다 올리는 '살아 있음' 신호."""
+    st, text, _sha, etag = GH.get_file(CFG["dataRepo"], "status.json", BOT["etag"])
+    if st == 304:
+        return False
+    BOT["etag"] = etag
+    BOT["data"] = json.loads(text) if st == 200 and text else {}
+    write_json(os.path.join(CACHE, "bot.json"), BOT["data"])
+    return True
+
+
 # ───────────────────────── 백그라운드 동기화 ─────────────────────────
 WAKE = threading.Event()
 FORCE = {"sales": False}
@@ -308,7 +374,7 @@ FORCE = {"sales": False}
 def meta():
     d = D["data"] or {}
     return {"generated_at": d.get("generated_at", ""), "fetched": D["fetched"], "err": D["err"],
-            "configured": bool(CFG.get("token")), "jobs": JOBS,
+            "configured": bool(CFG.get("token")), "jobs": JOBS, "bot": BOT["data"],
             "sync": {"state": L["state"], "err": L["err"], "at": L["synced_at"], "dirty": len(L["dirty"])}}
 
 
@@ -331,6 +397,10 @@ def sync_loop():
                         notify("data")
                     FORCE["sales"] = False
                     D["err"] = ""
+                    try:
+                        bot_status_pull()
+                    except Exception:
+                        pass
                     notify("meta", meta())
                 if JOBS and t - last_jobs >= 5:
                     last_jobs = t
@@ -432,7 +502,7 @@ class Api:
 
     def refresh_now(self):
         FORCE["sales"] = True
-        L["etag"] = None
+        L["etag"] = None; BOT["etag"] = None
         WAKE.set()
         return True
 

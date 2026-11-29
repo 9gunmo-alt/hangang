@@ -627,7 +627,21 @@ def git(*args):
                           encoding="utf-8", errors="replace")
 
 
+def _git_unstick():
+    """pull 이 꼬여서 멈춘 상태(rebase 중, 오래된 잠금 파일)가 있으면 풀어 줌 → 매출이 조용히 안 올라가는 일 방지."""
+    gd = os.path.join(REPO, ".git")
+    try:
+        if os.path.isdir(os.path.join(gd, "rebase-merge")) or os.path.isdir(os.path.join(gd, "rebase-apply")):
+            git("rebase", "--abort"); log("멈춰 있던 git rebase 를 되돌림")
+        lk = os.path.join(gd, "index.lock")
+        if os.path.exists(lk) and time.time() - os.path.getmtime(lk) > 600:
+            os.remove(lk); log("오래된 git 잠금 파일 지움")
+    except Exception as e:
+        log("git 상태 정리 실패:", e)
+
+
 def push_if_changed(tx, daily):
+    _git_unstick()     # 파일 쓰기 전에 (되돌리기가 새로 쓴 data.json 을 덮지 않게)
     prev = current_data()
     if prev and prev.get("transactions") == tx and prev.get("stock") == STOCK and prev.get("daily") == daily:
         return False  # 매출·재고·백업 모두 변화 없음 → 커밋 안 함
@@ -638,7 +652,16 @@ def push_if_changed(tx, daily):
     git("add", "docs/data.json")
     c = git("commit", "-m", "매출/재고 갱신 [skip ci]")
     if "nothing to commit" in ((c.stdout or "") + (c.stderr or "")): return False
-    git("pull", "--rebase", "--autostash")
+    pl = git("pull", "--rebase", "--autostash")
+    if pl.returncode != 0:
+        # data.json 은 봇만 쓰는 파일 → 부딪히면 봇의 최신 값으로 (theirs = 지금 올리려는 봇 커밋)
+        _git_unstick()
+        pl = git("pull", "--rebase", "-X", "theirs", "--autostash")
+        if pl.returncode != 0:
+            log("pull 실패 → 되돌리고 다음에 다시:", ((pl.stderr or "") or (pl.stdout or "")).strip()[:160])
+            _git_unstick()
+            return False
+        log("data.json 충돌 → 봇 값으로 맞춤")
     pr = git("push")
     if pr.returncode != 0:
         log("push 실패:", ((pr.stderr or "") or (pr.stdout or "")).strip()[:200])
