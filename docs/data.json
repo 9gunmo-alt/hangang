@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T21:53+09:00",
+ "generated_at": "2026-12-04T00:00+09:00",
  "machines": [
   "라면1",
   "라면2",
@@ -1254,78 +1254,6 @@
    "product": "열라면",
    "amount": 3500,
    "datetime": "2026-11-28T00:46"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T23:58"
-  },
-  {
-   "machine": "라면2",
-   "product": "참깨라면",
-   "amount": 4000,
-   "datetime": "2026-11-27T23:58"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T16:51"
-  },
-  {
-   "machine": "냉동",
-   "product": "고기만두",
-   "amount": 2500,
-   "datetime": "2026-11-27T14:07"
-  },
-  {
-   "machine": "라면2",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-27T14:04"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-27T11:28"
-  },
-  {
-   "machine": "라면1",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T11:27"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T11:13"
-  },
-  {
-   "machine": "라면2",
-   "product": "오징어짬뽕",
-   "amount": 3800,
-   "datetime": "2026-11-27T10:25"
-  },
-  {
-   "machine": "냉장",
-   "product": "포카리스웨트",
-   "amount": 2300,
-   "datetime": "2026-11-27T09:52"
-  },
-  {
-   "machine": "냉동",
-   "product": "오꾸밥(참치마요)",
-   "amount": 2000,
-   "datetime": "2026-11-27T08:09"
-  },
-  {
-   "machine": "냉장",
-   "product": "스트링 치즈",
-   "amount": 1000,
-   "datetime": "2026-11-27T08:06"
   }
  ],
  "stock": {
