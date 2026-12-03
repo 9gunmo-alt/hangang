@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T20:58+09:00",
+ "generated_at": "2026-12-03T20:59+09:00",
  "machines": [
   "라면1",
   "라면2",
@@ -1765,24 +1765,24 @@
    },
    {
     "product": "맛김치",
-    "qty": 10,
+    "qty": 20,
     "price": 1500,
     "order": "2",
-    "max": 13
+    "max": 20
    },
    {
     "product": "볶음김치",
-    "qty": 14,
+    "qty": 20,
     "price": 1500,
     "order": "3",
-    "max": 17
+    "max": 20
    },
    {
     "product": "체다치즈",
-    "qty": 3,
+    "qty": 99,
     "price": 500,
     "order": "4",
-    "max": 11
+    "max": 99
    },
    {
     "product": "단무지",
@@ -1807,17 +1807,17 @@
    },
    {
     "product": "의성마늘 소세지",
-    "qty": 6,
+    "qty": 20,
     "price": 2000,
     "order": "7",
-    "max": 7
+    "max": 20
    },
    {
     "product": "어묵바",
-    "qty": 7,
+    "qty": 20,
     "price": 2000,
     "order": "7",
-    "max": 15
+    "max": 20
    },
    {
     "product": "숯불구이 후랑크",
@@ -1874,20 +1874,6 @@
     "price": 1000,
     "order": "0",
     "max": 18
-   },
-   {
-    "product": "코카콜라",
-    "qty": 0,
-    "price": 2000,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "펩시",
-    "qty": 0,
-    "price": 2000,
-    "order": "0",
-    "max": 0
    },
    {
     "product": "펩시제로",
