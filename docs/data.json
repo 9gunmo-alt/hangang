@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T23:54+09:00",
+ "generated_at": "2026-12-19T00:00+09:00",
  "machines": [
   "라면1",
   "라면2",
@@ -1128,108 +1128,6 @@
    "product": "까르보불닭",
    "amount": 4200,
    "datetime": "2026-12-13T01:10"
-  },
-  {
-   "machine": "냉동",
-   "product": "치즈 핫도그",
-   "amount": 2000,
-   "datetime": "2026-12-12T20:16"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-12-12T18:35"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-12-12T18:30"
-  },
-  {
-   "machine": "냉장",
-   "product": "맛김치",
-   "amount": 1500,
-   "datetime": "2026-12-12T11:27"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-12-12T11:27"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-12-12T11:27"
-  },
-  {
-   "machine": "라면2",
-   "product": "진라면(순한맛)",
-   "amount": 3500,
-   "datetime": "2026-12-12T11:26"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-12-12T10:46"
-  },
-  {
-   "machine": "냉장",
-   "product": "라면톡",
-   "amount": 1000,
-   "datetime": "2026-12-12T10:41"
-  },
-  {
-   "machine": "냉장",
-   "product": "맛김치",
-   "amount": 1500,
-   "datetime": "2026-12-12T10:41"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-12-12T10:41"
-  },
-  {
-   "machine": "라면2",
-   "product": "무파마",
-   "amount": 3800,
-   "datetime": "2026-12-12T10:39"
-  },
-  {
-   "machine": "냉장",
-   "product": "옥수수수염차",
-   "amount": 2000,
-   "datetime": "2026-12-12T08:20"
-  },
-  {
-   "machine": "냉장",
-   "product": "스트링 치즈",
-   "amount": 1000,
-   "datetime": "2026-12-12T08:11"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-12-12T05:23"
-  },
-  {
-   "machine": "라면1",
-   "product": "안성탕면",
-   "amount": 3500,
-   "datetime": "2026-12-12T05:22"
-  },
-  {
-   "machine": "라면1",
-   "product": "짜파게티",
-   "amount": 4000,
-   "datetime": "2026-12-12T00:26"
   }
  ],
  "stock": {
