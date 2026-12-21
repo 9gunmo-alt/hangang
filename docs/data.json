@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T15:31+09:00",
+ "generated_at": "2026-12-21T21:23+09:00",
  "machines": [
   "라면1",
   "라면2",
@@ -8,929 +8,1187 @@
  ],
  "transactions": [
   {
-   "machine": "라면1",
-   "product": "무파마",
-   "amount": 3800,
-   "datetime": "2026-11-29T15:28"
-  },
-  {
-   "machine": "라면1",
-   "product": "삼양라면",
-   "amount": 3500,
-   "datetime": "2026-11-29T15:27"
-  },
-  {
-   "machine": "냉동",
-   "product": "로제떡볶이",
-   "amount": 5000,
-   "datetime": "2026-11-29T15:27"
-  },
-  {
-   "machine": "라면2",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-29T13:40"
-  },
-  {
-   "machine": "냉동",
-   "product": "치즈 핫도그",
-   "amount": 2000,
-   "datetime": "2026-11-29T12:58"
-  },
-  {
-   "machine": "냉동",
-   "product": "치즈 핫도그",
-   "amount": 2000,
-   "datetime": "2026-11-29T12:53"
-  },
-  {
-   "machine": "라면1",
-   "product": "진짬뽕",
-   "amount": 4000,
-   "datetime": "2026-11-29T12:32"
-  },
-  {
-   "machine": "라면2",
-   "product": "참깨라면",
-   "amount": 4000,
-   "datetime": "2026-11-29T12:32"
-  },
-  {
    "machine": "냉장",
    "product": "하늘보리",
    "amount": 2000,
-   "datetime": "2026-11-29T08:26"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(앙금)",
-   "amount": 1000,
-   "datetime": "2026-11-28T15:54"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(앙금)",
-   "amount": 1000,
-   "datetime": "2026-11-28T15:54"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(팥)",
-   "amount": 1000,
-   "datetime": "2026-11-28T15:45"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(앙금)",
-   "amount": 1000,
-   "datetime": "2026-11-28T15:45"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-11-28T15:44"
-  },
-  {
-   "machine": "냉동",
-   "product": "매콤제육김밥",
-   "amount": 4500,
-   "datetime": "2026-11-28T12:53"
+   "datetime": "2026-12-21T21:22"
   },
   {
    "machine": "라면1",
-   "product": "진라면(매운맛)",
+   "product": "열라면",
    "amount": 3500,
-   "datetime": "2026-11-28T12:52"
-  },
-  {
-   "machine": "라면2",
-   "product": "무파마",
-   "amount": 3800,
-   "datetime": "2026-11-28T12:52"
-  },
-  {
-   "machine": "라면2",
-   "product": "오징어짬뽕",
-   "amount": 3800,
-   "datetime": "2026-11-28T11:35"
-  },
-  {
-   "machine": "냉장",
-   "product": "체다치즈",
-   "amount": 500,
-   "datetime": "2026-11-28T09:17"
-  },
-  {
-   "machine": "냉동",
-   "product": "고기만두",
-   "amount": 2500,
-   "datetime": "2026-11-28T09:13"
-  },
-  {
-   "machine": "라면2",
-   "product": "안성탕면",
-   "amount": 3500,
-   "datetime": "2026-11-28T09:12"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-11-28T09:02"
-  },
-  {
-   "machine": "냉장",
-   "product": "어묵바",
-   "amount": 2000,
-   "datetime": "2026-11-28T09:02"
-  },
-  {
-   "machine": "냉장",
-   "product": "숯불구이 후랑크",
-   "amount": 2000,
-   "datetime": "2026-11-28T09:02"
-  },
-  {
-   "machine": "냉동",
-   "product": "야채김밥",
-   "amount": 4500,
-   "datetime": "2026-11-28T09:01"
-  },
-  {
-   "machine": "냉장",
-   "product": "체다치즈",
-   "amount": 500,
-   "datetime": "2026-11-28T08:58"
-  },
-  {
-   "machine": "냉장",
-   "product": "볶음김치",
-   "amount": 1500,
-   "datetime": "2026-11-28T08:58"
-  },
-  {
-   "machine": "라면1",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-28T08:55"
-  },
-  {
-   "machine": "라면2",
-   "product": "무파마",
-   "amount": 3800,
-   "datetime": "2026-11-28T08:55"
-  },
-  {
-   "machine": "라면2",
-   "product": "짜파게티",
-   "amount": 4000,
-   "datetime": "2026-11-28T08:54"
-  },
-  {
-   "machine": "라면2",
-   "product": "참깨라면",
-   "amount": 4000,
-   "datetime": "2026-11-28T08:54"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-11-28T08:12"
-  },
-  {
-   "machine": "라면1",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-28T08:08"
-  },
-  {
-   "machine": "라면1",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-28T08:08"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-11-28T08:06"
-  },
-  {
-   "machine": "냉동",
-   "product": "오꾸밥(참치마요)",
-   "amount": 2000,
-   "datetime": "2026-11-28T08:05"
-  },
-  {
-   "machine": "냉동",
-   "product": "오꾸밥(불닭치즈)",
-   "amount": 2000,
-   "datetime": "2026-11-28T08:03"
-  },
-  {
-   "machine": "냉장",
-   "product": "하늘보리",
-   "amount": 2000,
-   "datetime": "2026-11-28T07:57"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-28T01:20"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-28T01:20"
-  },
-  {
-   "machine": "라면1",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-28T01:19"
-  },
-  {
-   "machine": "라면1",
-   "product": "진라면(순한맛)",
-   "amount": 3500,
-   "datetime": "2026-11-28T01:18"
+   "datetime": "2026-12-21T14:29"
   },
   {
    "machine": "냉장",
    "product": "단무지",
    "amount": 800,
-   "datetime": "2026-11-28T00:52"
+   "datetime": "2026-12-21T13:35"
   },
   {
    "machine": "라면2",
    "product": "안성탕면",
    "amount": 3500,
-   "datetime": "2026-11-28T00:47"
+   "datetime": "2026-12-21T13:33"
   },
   {
    "machine": "라면2",
-   "product": "열라면",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-21T13:33"
+  },
+  {
+   "machine": "냉동",
+   "product": "미니붕어빵(팥)",
+   "amount": 1200,
+   "datetime": "2026-12-21T12:51"
+  },
+  {
+   "machine": "냉동",
+   "product": "미니붕어빵(앙금)",
+   "amount": 1200,
+   "datetime": "2026-12-21T12:51"
+  },
+  {
+   "machine": "냉장",
+   "product": "체다치즈",
+   "amount": 500,
+   "datetime": "2026-12-21T12:35"
+  },
+  {
+   "machine": "냉장",
+   "product": "체다치즈",
+   "amount": 500,
+   "datetime": "2026-12-21T12:35"
+  },
+  {
+   "machine": "라면2",
+   "product": "삼양라면",
    "amount": 3500,
-   "datetime": "2026-11-28T00:46"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T23:58"
-  },
-  {
-   "machine": "라면2",
-   "product": "참깨라면",
-   "amount": 4000,
-   "datetime": "2026-11-27T23:58"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T16:51"
+   "datetime": "2026-12-21T12:33"
   },
   {
    "machine": "냉동",
    "product": "고기만두",
    "amount": 2500,
-   "datetime": "2026-11-27T14:07"
+   "datetime": "2026-12-21T08:52"
   },
   {
    "machine": "라면2",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-27T14:04"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-27T11:28"
-  },
-  {
-   "machine": "라면1",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T11:27"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-27T11:13"
-  },
-  {
-   "machine": "라면2",
-   "product": "오징어짬뽕",
-   "amount": 3800,
-   "datetime": "2026-11-27T10:25"
-  },
-  {
-   "machine": "냉장",
-   "product": "포카리스웨트",
-   "amount": 2300,
-   "datetime": "2026-11-27T09:52"
-  },
-  {
-   "machine": "냉동",
-   "product": "오꾸밥(참치마요)",
-   "amount": 2000,
-   "datetime": "2026-11-27T08:09"
-  },
-  {
-   "machine": "냉장",
-   "product": "스트링 치즈",
-   "amount": 1000,
-   "datetime": "2026-11-27T08:06"
-  },
-  {
-   "machine": "라면2",
-   "product": "오징어짬뽕",
-   "amount": 3800,
-   "datetime": "2026-11-26T22:54"
-  },
-  {
-   "machine": "라면1",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-26T22:52"
-  },
-  {
-   "machine": "라면1",
-   "product": "진짬뽕",
-   "amount": 4000,
-   "datetime": "2026-11-26T22:52"
-  },
-  {
-   "machine": "냉장",
-   "product": "맛김치",
-   "amount": 1500,
-   "datetime": "2026-11-26T22:49"
-  },
-  {
-   "machine": "냉동",
-   "product": "김치만두",
-   "amount": 2500,
-   "datetime": "2026-11-26T22:46"
-  },
-  {
-   "machine": "라면2",
-   "product": "오징어짬뽕",
-   "amount": 3800,
-   "datetime": "2026-11-26T22:45"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(앙금)",
-   "amount": 1000,
-   "datetime": "2026-11-26T21:46"
-  },
-  {
-   "machine": "냉장",
-   "product": "갈아만든배",
-   "amount": 2300,
-   "datetime": "2026-11-26T21:41"
-  },
-  {
-   "machine": "냉장",
-   "product": "맛김치",
-   "amount": 1500,
-   "datetime": "2026-11-26T20:48"
-  },
-  {
-   "machine": "라면2",
-   "product": "진라면(매운맛)",
+   "product": "삼양라면",
    "amount": 3500,
-   "datetime": "2026-11-26T20:40"
+   "datetime": "2026-12-21T08:50"
   },
   {
    "machine": "냉동",
-   "product": "참치김밥",
-   "amount": 4500,
-   "datetime": "2026-11-26T18:01"
+   "product": "오꾸밥(김치치즈)",
+   "amount": 2000,
+   "datetime": "2026-12-21T08:19"
+  },
+  {
+   "machine": "라면2",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-21T01:49"
   },
   {
    "machine": "냉동",
    "product": "한맥 불벅",
    "amount": 3000,
-   "datetime": "2026-11-26T18:01"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-26T17:58"
+   "datetime": "2026-12-21T01:48"
   },
   {
    "machine": "냉장",
-   "product": "스트링 치즈",
-   "amount": 1000,
-   "datetime": "2026-11-26T07:01"
-  },
-  {
-   "machine": "냉장",
-   "product": "하늘보리",
-   "amount": 2000,
-   "datetime": "2026-11-26T06:55"
-  },
-  {
-   "machine": "냉장",
-   "product": "포카리스웨트",
-   "amount": 2300,
-   "datetime": "2026-11-26T03:05"
-  },
-  {
-   "machine": "냉장",
-   "product": "옥수수수염차",
-   "amount": 2000,
-   "datetime": "2026-11-25T21:59"
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-21T01:48"
   },
   {
    "machine": "냉장",
    "product": "맛김치",
    "amount": 1500,
-   "datetime": "2026-11-25T21:42"
-  },
-  {
-   "machine": "냉장",
-   "product": "하늘보리",
-   "amount": 2000,
-   "datetime": "2026-11-25T21:38"
-  },
-  {
-   "machine": "라면1",
-   "product": "오징어짬뽕",
-   "amount": 3800,
-   "datetime": "2026-11-25T20:00"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-25T12:53"
-  },
-  {
-   "machine": "라면2",
-   "product": "무파마",
-   "amount": 3800,
-   "datetime": "2026-11-25T12:51"
-  },
-  {
-   "machine": "냉장",
-   "product": "단무지",
-   "amount": 800,
-   "datetime": "2026-11-25T11:43"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-11-25T11:43"
-  },
-  {
-   "machine": "라면2",
-   "product": "오징어짬뽕",
-   "amount": 3800,
-   "datetime": "2026-11-25T11:39"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-25T07:00"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-25T07:00"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-25T07:00"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-25T07:00"
-  },
-  {
-   "machine": "냉동",
-   "product": "고기만두",
-   "amount": 2500,
-   "datetime": "2026-11-25T02:30"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-25T02:27"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-25T02:27"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-11-25T02:27"
-  },
-  {
-   "machine": "냉장",
-   "product": "숯불구이 후랑크",
-   "amount": 2000,
-   "datetime": "2026-11-25T02:27"
-  },
-  {
-   "machine": "라면1",
-   "product": "진라면(매운맛)",
-   "amount": 3500,
-   "datetime": "2026-11-25T02:26"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-25T02:26"
-  },
-  {
-   "machine": "라면2",
-   "product": "사리곰탕",
-   "amount": 3800,
-   "datetime": "2026-11-25T01:08"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-24T22:15"
-  },
-  {
-   "machine": "라면1",
-   "product": "안성탕면",
-   "amount": 3500,
-   "datetime": "2026-11-24T22:13"
-  },
-  {
-   "machine": "냉동",
-   "product": "김치만두",
-   "amount": 2500,
-   "datetime": "2026-11-24T22:13"
-  },
-  {
-   "machine": "라면2",
-   "product": "진짬뽕",
-   "amount": 4000,
-   "datetime": "2026-11-24T22:12"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-24T22:12"
-  },
-  {
-   "machine": "라면2",
-   "product": "진짬뽕",
-   "amount": 4000,
-   "datetime": "2026-11-24T22:11"
+   "datetime": "2026-12-21T01:48"
   },
   {
    "machine": "라면2",
    "product": "열라면",
    "amount": 3500,
-   "datetime": "2026-11-24T22:09"
-  },
-  {
-   "machine": "냉장",
-   "product": "숯불구이 후랑크",
-   "amount": 2000,
-   "datetime": "2026-11-24T20:49"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(앙금)",
-   "amount": 1000,
-   "datetime": "2026-11-24T20:48"
-  },
-  {
-   "machine": "냉장",
-   "product": "볶음김치",
-   "amount": 1500,
-   "datetime": "2026-11-24T19:28"
-  },
-  {
-   "machine": "라면2",
-   "product": "짜파게티",
-   "amount": 4000,
-   "datetime": "2026-11-24T19:27"
-  },
-  {
-   "machine": "냉장",
-   "product": "하늘보리",
-   "amount": 2000,
-   "datetime": "2026-11-24T16:30"
-  },
-  {
-   "machine": "냉장",
-   "product": "볶음김치",
-   "amount": 1500,
-   "datetime": "2026-11-24T16:30"
-  },
-  {
-   "machine": "라면2",
-   "product": "너구리",
-   "amount": 3800,
-   "datetime": "2026-11-24T16:29"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(팥)",
-   "amount": 1000,
-   "datetime": "2026-11-24T15:52"
+   "datetime": "2026-12-21T01:46"
   },
   {
    "machine": "냉장",
    "product": "스트링 치즈",
    "amount": 1000,
-   "datetime": "2026-11-24T15:52"
-  },
-  {
-   "machine": "냉장",
-   "product": "하늘보리",
-   "amount": 2000,
-   "datetime": "2026-11-24T15:50"
-  },
-  {
-   "machine": "냉장",
-   "product": "생수",
-   "amount": 1000,
-   "datetime": "2026-11-24T15:48"
-  },
-  {
-   "machine": "냉장",
-   "product": "옥수수수염차",
-   "amount": 2000,
-   "datetime": "2026-11-24T15:33"
-  },
-  {
-   "machine": "냉장",
-   "product": "파워에이드",
-   "amount": 2300,
-   "datetime": "2026-11-24T11:48"
-  },
-  {
-   "machine": "냉동",
-   "product": "소세지김밥",
-   "amount": 4500,
-   "datetime": "2026-11-24T11:44"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-24T11:43"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-24T11:43"
+   "datetime": "2026-12-20T21:39"
   },
   {
    "machine": "라면1",
    "product": "신라면",
    "amount": 3800,
-   "datetime": "2026-11-24T11:41"
-  },
-  {
-   "machine": "냉장",
-   "product": "숯불구이 후랑크",
-   "amount": 2000,
-   "datetime": "2026-11-23T23:11"
-  },
-  {
-   "machine": "라면1",
-   "product": "삼양라면",
-   "amount": 3500,
-   "datetime": "2026-11-23T23:10"
-  },
-  {
-   "machine": "냉장",
-   "product": "하늘보리",
-   "amount": 2000,
-   "datetime": "2026-11-23T21:31"
+   "datetime": "2026-12-20T20:11"
   },
   {
    "machine": "냉동",
-   "product": "미니붕어빵(팥)",
-   "amount": 1000,
-   "datetime": "2026-11-23T21:29"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(팥)",
-   "amount": 1000,
-   "datetime": "2026-11-23T21:29"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(앙금)",
-   "amount": 1000,
-   "datetime": "2026-11-23T21:29"
-  },
-  {
-   "machine": "냉동",
-   "product": "미니붕어빵(팥)",
-   "amount": 1000,
-   "datetime": "2026-11-23T21:22"
-  },
-  {
-   "machine": "냉장",
-   "product": "체다치즈",
-   "amount": 500,
-   "datetime": "2026-11-23T20:54"
-  },
-  {
-   "machine": "라면2",
-   "product": "불닭볶음면",
-   "amount": 4000,
-   "datetime": "2026-11-23T20:53"
-  },
-  {
-   "machine": "냉동",
-   "product": "고기만두",
+   "product": "김치만두",
    "amount": 2500,
-   "datetime": "2026-11-23T20:27"
+   "datetime": "2026-12-20T19:32"
   },
   {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-23T20:24"
-  },
-  {
-   "machine": "라면1",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-23T20:23"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-23T19:54"
-  },
-  {
-   "machine": "라면2",
-   "product": "진라면(순한맛)",
-   "amount": 3500,
-   "datetime": "2026-11-23T19:53"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
+   "machine": "냉동",
+   "product": "오꾸밥(김치치즈)",
    "amount": 2000,
-   "datetime": "2026-11-23T12:38"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-23T12:38"
-  },
-  {
-   "machine": "냉장",
-   "product": "의성마늘 소세지",
-   "amount": 2000,
-   "datetime": "2026-11-23T12:38"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-23T12:34"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-23T12:34"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-23T12:34"
-  },
-  {
-   "machine": "냉장",
-   "product": "볶음김치",
-   "amount": 1500,
-   "datetime": "2026-11-23T12:34"
-  },
-  {
-   "machine": "냉장",
-   "product": "단무지",
-   "amount": 800,
-   "datetime": "2026-11-23T12:34"
-  },
-  {
-   "machine": "라면2",
-   "product": "안성탕면",
-   "amount": 3500,
-   "datetime": "2026-11-23T12:32"
-  },
-  {
-   "machine": "라면2",
-   "product": "삼양라면",
-   "amount": 3500,
-   "datetime": "2026-11-23T12:32"
-  },
-  {
-   "machine": "라면2",
-   "product": "무파마",
-   "amount": 3800,
-   "datetime": "2026-11-23T12:31"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-23T12:15"
-  },
-  {
-   "machine": "냉장",
-   "product": "라면톡",
-   "amount": 1000,
-   "datetime": "2026-11-23T12:15"
-  },
-  {
-   "machine": "라면2",
-   "product": "신라면",
-   "amount": 3800,
-   "datetime": "2026-11-23T12:13"
-  },
-  {
-   "machine": "라면1",
-   "product": "진라면(매운맛)",
-   "amount": 3500,
-   "datetime": "2026-11-23T12:03"
-  },
-  {
-   "machine": "냉장",
-   "product": "날계란",
-   "amount": 600,
-   "datetime": "2026-11-23T12:03"
-  },
-  {
-   "machine": "냉장",
-   "product": "옥수수수염차",
-   "amount": 2000,
-   "datetime": "2026-11-23T07:57"
-  },
-  {
-   "machine": "냉장",
-   "product": "옥수수수염차",
-   "amount": 2000,
-   "datetime": "2026-11-23T07:56"
-  },
-  {
-   "machine": "라면2",
-   "product": "짜파게티",
-   "amount": 4000,
-   "datetime": "2026-11-23T03:45"
+   "datetime": "2026-12-20T13:26"
   },
   {
    "machine": "라면2",
    "product": "너구리",
    "amount": 3800,
-   "datetime": "2026-11-23T03:44"
+   "datetime": "2026-12-20T13:25"
+  },
+  {
+   "machine": "냉장",
+   "product": "스트링 치즈",
+   "amount": 1000,
+   "datetime": "2026-12-20T11:35"
+  },
+  {
+   "machine": "냉장",
+   "product": "스트링 치즈",
+   "amount": 1000,
+   "datetime": "2026-12-20T11:32"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(소불고기)",
+   "amount": 2000,
+   "datetime": "2026-12-20T11:31"
+  },
+  {
+   "machine": "냉장",
+   "product": "옥수수수염차",
+   "amount": 2000,
+   "datetime": "2026-12-20T08:30"
+  },
+  {
+   "machine": "냉장",
+   "product": "맛김치",
+   "amount": 1500,
+   "datetime": "2026-12-20T08:16"
+  },
+  {
+   "machine": "라면2",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-20T08:14"
+  },
+  {
+   "machine": "라면1",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-20T08:13"
+  },
+  {
+   "machine": "냉장",
+   "product": "단무지",
+   "amount": 800,
+   "datetime": "2026-12-20T00:56"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-20T00:53"
+  },
+  {
+   "machine": "냉장",
+   "product": "숯불구이 후랑크",
+   "amount": 2000,
+   "datetime": "2026-12-19T22:46"
+  },
+  {
+   "machine": "라면2",
+   "product": "까르보불닭",
+   "amount": 4200,
+   "datetime": "2026-12-19T22:45"
+  },
+  {
+   "machine": "냉동",
+   "product": "참치김밥",
+   "amount": 4500,
+   "datetime": "2026-12-19T22:09"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-19T22:08"
+  },
+  {
+   "machine": "냉장",
+   "product": "의성마늘 소세지",
+   "amount": 2000,
+   "datetime": "2026-12-19T20:03"
+  },
+  {
+   "machine": "라면2",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-19T20:01"
+  },
+  {
+   "machine": "냉장",
+   "product": "스트링 치즈",
+   "amount": 1000,
+   "datetime": "2026-12-19T19:51"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(김치치즈)",
+   "amount": 2000,
+   "datetime": "2026-12-19T19:49"
+  },
+  {
+   "machine": "냉동",
+   "product": "치즈 핫도그",
+   "amount": 2000,
+   "datetime": "2026-12-19T18:40"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(소불고기)",
+   "amount": 2000,
+   "datetime": "2026-12-19T18:28"
+  },
+  {
+   "machine": "냉동",
+   "product": "미니붕어빵(팥)",
+   "amount": 1200,
+   "datetime": "2026-12-19T18:24"
+  },
+  {
+   "machine": "냉동",
+   "product": "치즈 핫도그",
+   "amount": 2000,
+   "datetime": "2026-12-19T18:16"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-19T18:15"
+  },
+  {
+   "machine": "냉장",
+   "product": "스트링 치즈",
+   "amount": 1000,
+   "datetime": "2026-12-19T18:15"
+  },
+  {
+   "machine": "라면1",
+   "product": "진라면(순한맛)",
+   "amount": 3500,
+   "datetime": "2026-12-19T18:14"
+  },
+  {
+   "machine": "라면2",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-19T18:14"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-19T16:24"
+  },
+  {
+   "machine": "냉동",
+   "product": "매콤떡볶이",
+   "amount": 4500,
+   "datetime": "2026-12-19T16:24"
+  },
+  {
+   "machine": "라면2",
+   "product": "무파마",
+   "amount": 3800,
+   "datetime": "2026-12-19T15:25"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-19T15:25"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(소불고기)",
+   "amount": 2000,
+   "datetime": "2026-12-19T08:09"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-19T08:08"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(참치마요)",
+   "amount": 2000,
+   "datetime": "2026-12-19T08:07"
+  },
+  {
+   "machine": "냉장",
+   "product": "하늘보리",
+   "amount": 2000,
+   "datetime": "2026-12-19T07:08"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-19T07:06"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-18T23:53"
+  },
+  {
+   "machine": "라면2",
+   "product": "무파마",
+   "amount": 3800,
+   "datetime": "2026-12-18T23:32"
+  },
+  {
+   "machine": "냉동",
+   "product": "고기만두",
+   "amount": 2500,
+   "datetime": "2026-12-18T23:32"
+  },
+  {
+   "machine": "냉장",
+   "product": "포카리스웨트",
+   "amount": 2300,
+   "datetime": "2026-12-18T23:32"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-18T22:02"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-18T22:02"
+  },
+  {
+   "machine": "냉동",
+   "product": "국물떡볶이",
+   "amount": 4500,
+   "datetime": "2026-12-18T22:01"
+  },
+  {
+   "machine": "냉동",
+   "product": "고기만두",
+   "amount": 2500,
+   "datetime": "2026-12-18T22:01"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-18T22:00"
+  },
+  {
+   "machine": "냉장",
+   "product": "체다치즈",
+   "amount": 500,
+   "datetime": "2026-12-18T22:00"
   },
   {
    "machine": "라면1",
    "product": "무파마",
    "amount": 3800,
-   "datetime": "2026-11-23T02:12"
+   "datetime": "2026-12-18T21:59"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-18T21:59"
+  },
+  {
+   "machine": "냉동",
+   "product": "치즈 핫도그",
+   "amount": 2000,
+   "datetime": "2026-12-18T21:59"
+  },
+  {
+   "machine": "라면1",
+   "product": "멸치칼국수",
+   "amount": 3800,
+   "datetime": "2026-12-18T21:58"
+  },
+  {
+   "machine": "라면1",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-18T21:58"
+  },
+  {
+   "machine": "라면2",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-18T21:58"
+  },
+  {
+   "machine": "라면2",
+   "product": "까르보불닭",
+   "amount": 4200,
+   "datetime": "2026-12-18T21:57"
+  },
+  {
+   "machine": "라면2",
+   "product": "오징어짬뽕",
+   "amount": 3800,
+   "datetime": "2026-12-18T21:57"
+  },
+  {
+   "machine": "냉장",
+   "product": "어묵바",
+   "amount": 2000,
+   "datetime": "2026-12-18T21:37"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-18T17:35"
+  },
+  {
+   "machine": "냉장",
+   "product": "체다치즈",
+   "amount": 500,
+   "datetime": "2026-12-18T14:14"
+  },
+  {
+   "machine": "냉장",
+   "product": "라면톡",
+   "amount": 1000,
+   "datetime": "2026-12-18T14:14"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-18T14:05"
+  },
+  {
+   "machine": "냉장",
+   "product": "맛김치",
+   "amount": 1500,
+   "datetime": "2026-12-18T14:05"
+  },
+  {
+   "machine": "냉장",
+   "product": "갈아만든배",
+   "amount": 2300,
+   "datetime": "2026-12-18T14:05"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-18T14:04"
+  },
+  {
+   "machine": "냉장",
+   "product": "하늘보리",
+   "amount": 2000,
+   "datetime": "2026-12-18T12:03"
+  },
+  {
+   "machine": "냉장",
+   "product": "하늘보리",
+   "amount": 2000,
+   "datetime": "2026-12-18T12:03"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-18T11:58"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-18T11:58"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-18T11:56"
+  },
+  {
+   "machine": "라면2",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-18T11:22"
+  },
+  {
+   "machine": "냉동",
+   "product": "고기만두",
+   "amount": 2500,
+   "datetime": "2026-12-18T11:14"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-18T11:13"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-18T11:13"
+  },
+  {
+   "machine": "냉장",
+   "product": "볶음김치",
+   "amount": 1500,
+   "datetime": "2026-12-18T11:13"
+  },
+  {
+   "machine": "라면1",
+   "product": "삼양라면",
+   "amount": 3500,
+   "datetime": "2026-12-18T11:11"
+  },
+  {
+   "machine": "라면1",
+   "product": "삼양라면",
+   "amount": 3500,
+   "datetime": "2026-12-18T11:10"
+  },
+  {
+   "machine": "냉장",
+   "product": "하늘보리",
+   "amount": 2000,
+   "datetime": "2026-12-18T08:12"
+  },
+  {
+   "machine": "라면2",
+   "product": "열라면",
+   "amount": 3500,
+   "datetime": "2026-12-18T02:28"
+  },
+  {
+   "machine": "냉장",
+   "product": "갈아만든배",
+   "amount": 2300,
+   "datetime": "2026-12-18T02:15"
+  },
+  {
+   "machine": "냉장",
+   "product": "단무지",
+   "amount": 800,
+   "datetime": "2026-12-18T02:15"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-18T02:15"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-18T02:13"
+  },
+  {
+   "machine": "라면1",
+   "product": "무파마",
+   "amount": 3800,
+   "datetime": "2026-12-18T02:11"
+  },
+  {
+   "machine": "냉동",
+   "product": "참치김밥",
+   "amount": 4500,
+   "datetime": "2026-12-18T00:24"
+  },
+  {
+   "machine": "라면1",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-18T00:23"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-18T00:23"
+  },
+  {
+   "machine": "라면2",
+   "product": "안성탕면",
+   "amount": 3500,
+   "datetime": "2026-12-18T00:21"
+  },
+  {
+   "machine": "냉동",
+   "product": "김치만두",
+   "amount": 2500,
+   "datetime": "2026-12-17T16:47"
+  },
+  {
+   "machine": "냉장",
+   "product": "볶음김치",
+   "amount": 1500,
+   "datetime": "2026-12-17T16:47"
+  },
+  {
+   "machine": "냉장",
+   "product": "체다치즈",
+   "amount": 500,
+   "datetime": "2026-12-17T16:47"
+  },
+  {
+   "machine": "냉장",
+   "product": "포카리스웨트",
+   "amount": 2300,
+   "datetime": "2026-12-17T16:47"
+  },
+  {
+   "machine": "라면1",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-17T16:46"
+  },
+  {
+   "machine": "라면1",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-17T16:45"
+  },
+  {
+   "machine": "라면2",
+   "product": "참깨라면",
+   "amount": 4000,
+   "datetime": "2026-12-17T15:58"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-17T15:58"
+  },
+  {
+   "machine": "냉장",
+   "product": "파워에이드",
+   "amount": 2300,
+   "datetime": "2026-12-17T15:58"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-17T15:58"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-17T15:57"
+  },
+  {
+   "machine": "라면2",
+   "product": "사리곰탕",
+   "amount": 3800,
+   "datetime": "2026-12-17T12:54"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-17T10:43"
+  },
+  {
+   "machine": "라면2",
+   "product": "오징어짬뽕",
+   "amount": 3800,
+   "datetime": "2026-12-17T05:33"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-17T05:20"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-17T05:18"
+  },
+  {
+   "machine": "라면1",
+   "product": "삼양라면",
+   "amount": 3500,
+   "datetime": "2026-12-17T05:16"
+  },
+  {
+   "machine": "라면2",
+   "product": "열라면",
+   "amount": 3500,
+   "datetime": "2026-12-17T05:16"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-17T02:34"
+  },
+  {
+   "machine": "라면1",
+   "product": "삼양라면",
+   "amount": 3500,
+   "datetime": "2026-12-17T02:33"
+  },
+  {
+   "machine": "냉장",
+   "product": "스트링 치즈",
+   "amount": 1000,
+   "datetime": "2026-12-17T02:33"
+  },
+  {
+   "machine": "라면1",
+   "product": "불닭볶음면",
+   "amount": 4000,
+   "datetime": "2026-12-17T02:32"
+  },
+  {
+   "machine": "냉동",
+   "product": "한맥 더블버거",
+   "amount": 3500,
+   "datetime": "2026-12-16T22:28"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-16T22:27"
+  },
+  {
+   "machine": "냉장",
+   "product": "체다치즈",
+   "amount": 500,
+   "datetime": "2026-12-16T22:27"
+  },
+  {
+   "machine": "냉장",
+   "product": "맛김치",
+   "amount": 1500,
+   "datetime": "2026-12-16T22:27"
+  },
+  {
+   "machine": "라면1",
+   "product": "열라면",
+   "amount": 3500,
+   "datetime": "2026-12-16T22:26"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(불닭치즈)",
+   "amount": 2000,
+   "datetime": "2026-12-16T21:13"
+  },
+  {
+   "machine": "냉장",
+   "product": "맛김치",
+   "amount": 1500,
+   "datetime": "2026-12-16T19:52"
+  },
+  {
+   "machine": "냉동",
+   "product": "김치만두",
+   "amount": 2500,
+   "datetime": "2026-12-16T19:46"
+  },
+  {
+   "machine": "라면1",
+   "product": "안성탕면",
+   "amount": 3500,
+   "datetime": "2026-12-16T19:45"
+  },
+  {
+   "machine": "냉장",
+   "product": "갈아만든배",
+   "amount": 2300,
+   "datetime": "2026-12-16T16:09"
+  },
+  {
+   "machine": "냉장",
+   "product": "스트링 치즈",
+   "amount": 1000,
+   "datetime": "2026-12-16T15:56"
+  },
+  {
+   "machine": "냉장",
+   "product": "볶음김치",
+   "amount": 1500,
+   "datetime": "2026-12-16T13:42"
+  },
+  {
+   "machine": "라면2",
+   "product": "신라면",
+   "amount": 3800,
+   "datetime": "2026-12-16T13:38"
+  },
+  {
+   "machine": "냉장",
+   "product": "파워에이드",
+   "amount": 2300,
+   "datetime": "2026-12-16T13:04"
+  },
+  {
+   "machine": "라면2",
+   "product": "진짬뽕",
+   "amount": 4000,
+   "datetime": "2026-12-16T12:59"
+  },
+  {
+   "machine": "라면2",
+   "product": "무파마",
+   "amount": 3800,
+   "datetime": "2026-12-16T12:59"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-16T12:54"
+  },
+  {
+   "machine": "라면1",
+   "product": "진라면(순한맛)",
+   "amount": 3500,
+   "datetime": "2026-12-16T12:52"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-16T12:52"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(김치치즈)",
+   "amount": 2000,
+   "datetime": "2026-12-16T11:28"
+  },
+  {
+   "machine": "냉장",
+   "product": "하늘보리",
+   "amount": 2000,
+   "datetime": "2026-12-16T11:19"
+  },
+  {
+   "machine": "냉장",
+   "product": "하늘보리",
+   "amount": 2000,
+   "datetime": "2026-12-16T11:19"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-16T11:15"
+  },
+  {
+   "machine": "라면2",
+   "product": "참깨라면",
+   "amount": 4000,
+   "datetime": "2026-12-16T11:14"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-16T10:34"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-16T10:24"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-16T10:24"
+  },
+  {
+   "machine": "냉장",
+   "product": "체다치즈",
+   "amount": 500,
+   "datetime": "2026-12-16T10:24"
+  },
+  {
+   "machine": "냉장",
+   "product": "볶음김치",
+   "amount": 1500,
+   "datetime": "2026-12-16T10:24"
+  },
+  {
+   "machine": "냉장",
+   "product": "의성마늘 소세지",
+   "amount": 2000,
+   "datetime": "2026-12-16T10:24"
+  },
+  {
+   "machine": "냉장",
+   "product": "의성마늘 소세지",
+   "amount": 2000,
+   "datetime": "2026-12-16T10:24"
+  },
+  {
+   "machine": "라면2",
+   "product": "오징어짬뽕",
+   "amount": 3800,
+   "datetime": "2026-12-16T10:22"
+  },
+  {
+   "machine": "라면2",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-16T10:21"
+  },
+  {
+   "machine": "라면2",
+   "product": "안성탕면",
+   "amount": 3500,
+   "datetime": "2026-12-16T10:20"
+  },
+  {
+   "machine": "냉장",
+   "product": "하늘보리",
+   "amount": 2000,
+   "datetime": "2026-12-16T08:14"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-16T02:12"
+  },
+  {
+   "machine": "라면1",
+   "product": "안성탕면",
+   "amount": 3500,
+   "datetime": "2026-12-16T02:11"
+  },
+  {
+   "machine": "라면2",
+   "product": "무파마",
+   "amount": 3800,
+   "datetime": "2026-12-15T19:41"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-15T18:47"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-15T16:37"
+  },
+  {
+   "machine": "냉장",
+   "product": "맛김치",
+   "amount": 1500,
+   "datetime": "2026-12-15T13:04"
+  },
+  {
+   "machine": "라면1",
+   "product": "짜파게티",
+   "amount": 4000,
+   "datetime": "2026-12-15T13:02"
+  },
+  {
+   "machine": "라면1",
+   "product": "무파마",
+   "amount": 3800,
+   "datetime": "2026-12-15T13:01"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(불닭치즈)",
+   "amount": 2000,
+   "datetime": "2026-12-15T12:50"
+  },
+  {
+   "machine": "냉동",
+   "product": "참치김밥",
+   "amount": 4500,
+   "datetime": "2026-12-15T12:39"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-15T12:15"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(참치마요)",
+   "amount": 2000,
+   "datetime": "2026-12-15T12:10"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-15T12:07"
+  },
+  {
+   "machine": "냉장",
+   "product": "숯불구이 후랑크",
+   "amount": 2000,
+   "datetime": "2026-12-15T12:07"
+  },
+  {
+   "machine": "라면1",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-15T12:05"
+  },
+  {
+   "machine": "라면2",
+   "product": "너구리",
+   "amount": 3800,
+   "datetime": "2026-12-15T12:04"
+  },
+  {
+   "machine": "냉동",
+   "product": "고기만두",
+   "amount": 2500,
+   "datetime": "2026-12-15T11:24"
+  },
+  {
+   "machine": "냉동",
+   "product": "한맥 더블버거",
+   "amount": 3500,
+   "datetime": "2026-12-15T11:24"
+  },
+  {
+   "machine": "냉장",
+   "product": "생수",
+   "amount": 1000,
+   "datetime": "2026-12-15T07:57"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(불닭치즈)",
+   "amount": 2000,
+   "datetime": "2026-12-15T07:54"
+  },
+  {
+   "machine": "냉동",
+   "product": "한맥 더블버거",
+   "amount": 3500,
+   "datetime": "2026-12-15T07:05"
+  },
+  {
+   "machine": "냉동",
+   "product": "고기만두",
+   "amount": 2500,
+   "datetime": "2026-12-15T07:05"
+  },
+  {
+   "machine": "라면2",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-15T07:04"
+  },
+  {
+   "machine": "냉장",
+   "product": "날계란",
+   "amount": 600,
+   "datetime": "2026-12-15T06:34"
+  },
+  {
+   "machine": "라면1",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-15T06:29"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(참치마요)",
+   "amount": 2000,
+   "datetime": "2026-12-15T06:26"
+  },
+  {
+   "machine": "냉동",
+   "product": "김치만두",
+   "amount": 2500,
+   "datetime": "2026-12-15T06:25"
+  },
+  {
+   "machine": "냉동",
+   "product": "오꾸밥(김치치즈)",
+   "amount": 2000,
+   "datetime": "2026-12-15T06:25"
+  },
+  {
+   "machine": "라면1",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-15T06:24"
+  },
+  {
+   "machine": "냉동",
+   "product": "한맥 더블버거",
+   "amount": 3500,
+   "datetime": "2026-12-15T00:25"
+  },
+  {
+   "machine": "냉동",
+   "product": "매콤제육김밥",
+   "amount": 4500,
+   "datetime": "2026-12-15T00:17"
+  },
+  {
+   "machine": "라면1",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-15T00:16"
+  },
+  {
+   "machine": "라면2",
+   "product": "진라면(매운맛)",
+   "amount": 3500,
+   "datetime": "2026-12-15T00:16"
   }
  ],
  "stock": {
   "라면1": [
    {
     "product": "신라면",
-    "qty": 8,
+    "qty": 6,
     "price": 3800,
     "order": "1",
     "max": 8
@@ -944,7 +1202,7 @@
    },
    {
     "product": "진라면(순한맛)",
-    "qty": 8,
+    "qty": 7,
     "price": 3500,
     "order": "3",
     "max": 8
@@ -958,7 +1216,7 @@
    },
    {
     "product": "삼양라면",
-    "qty": 7,
+    "qty": 6,
     "price": 3500,
     "order": "5",
     "max": 8
@@ -972,21 +1230,21 @@
    },
    {
     "product": "무파마",
-    "qty": 7,
+    "qty": 6,
     "price": 3800,
     "order": "7",
     "max": 8
    },
    {
     "product": "너구리",
-    "qty": 8,
+    "qty": 6,
     "price": 3800,
     "order": "8",
     "max": 8
    },
    {
     "product": "열라면",
-    "qty": 8,
+    "qty": 7,
     "price": 3500,
     "order": "9",
     "max": 8
@@ -1021,21 +1279,21 @@
    },
    {
     "product": "진짬뽕",
-    "qty": 7,
+    "qty": 8,
     "price": 4000,
     "order": "14",
     "max": 8
    },
    {
     "product": "멸치칼국수",
-    "qty": 8,
+    "qty": 7,
     "price": 3800,
     "order": "15",
     "max": 8
    },
    {
     "product": "용기1",
-    "qty": 33,
+    "qty": 24,
     "price": 10,
     "order": "18",
     "max": 50
@@ -1051,14 +1309,14 @@
   "라면2": [
    {
     "product": "신라면",
-    "qty": 8,
+    "qty": 2,
     "price": 3800,
     "order": "1",
     "max": 8
    },
    {
     "product": "진라면(매운맛)",
-    "qty": 8,
+    "qty": 6,
     "price": 3500,
     "order": "2",
     "max": 8
@@ -1072,42 +1330,42 @@
    },
    {
     "product": "안성탕면",
-    "qty": 8,
+    "qty": 6,
     "price": 3500,
     "order": "4",
     "max": 8
    },
    {
     "product": "삼양라면",
-    "qty": 8,
+    "qty": 6,
     "price": 3500,
     "order": "5",
     "max": 8
    },
    {
     "product": "참깨라면",
-    "qty": 7,
+    "qty": 8,
     "price": 4000,
     "order": "6",
     "max": 8
    },
    {
     "product": "무파마",
-    "qty": 8,
+    "qty": 6,
     "price": 3800,
     "order": "7",
     "max": 8
    },
    {
     "product": "너구리",
-    "qty": 7,
+    "qty": 2,
     "price": 3800,
     "order": "8",
     "max": 8
    },
    {
     "product": "열라면",
-    "qty": 8,
+    "qty": 6,
     "price": 3500,
     "order": "9",
     "max": 8
@@ -1121,7 +1379,7 @@
    },
    {
     "product": "까르보불닭",
-    "qty": 8,
+    "qty": 6,
     "price": 4200,
     "order": "11",
     "max": 8
@@ -1135,7 +1393,7 @@
    },
    {
     "product": "오징어짬뽕",
-    "qty": 8,
+    "qty": 7,
     "price": 3800,
     "order": "13",
     "max": 8
@@ -1156,7 +1414,7 @@
    },
    {
     "product": "용기1",
-    "qty": 35,
+    "qty": 8,
     "price": 10,
     "order": "18",
     "max": 50
@@ -1169,353 +1427,8 @@
     "max": 30
    }
   ],
-  "냉동": [
-   {
-    "product": "오꾸밥(참치마요)",
-    "qty": 7,
-    "price": 2000,
-    "order": "2",
-    "max": 8
-   },
-   {
-    "product": "오꾸밥(소불고기)",
-    "qty": 8,
-    "price": 2000,
-    "order": "2",
-    "max": 8
-   },
-   {
-    "product": "오꾸밥(김치치즈)",
-    "qty": 10,
-    "price": 2000,
-    "order": "3",
-    "max": 10
-   },
-   {
-    "product": "오꾸밥(불닭치즈)",
-    "qty": 9,
-    "price": 2000,
-    "order": "4",
-    "max": 10
-   },
-   {
-    "product": "오뚜기UNO피자(콤비)",
-    "qty": 0,
-    "price": 3500,
-    "order": "5",
-    "max": 0
-   },
-   {
-    "product": "미니붕어빵(팥)",
-    "qty": 15,
-    "price": 1000,
-    "order": "5",
-    "max": 16
-   },
-   {
-    "product": "오뚜기UNO피자(불고기)",
-    "qty": 0,
-    "price": 3500,
-    "order": "6",
-    "max": 0
-   },
-   {
-    "product": "미니붕어빵(앙금)",
-    "qty": 14,
-    "price": 1000,
-    "order": "6",
-    "max": 17
-   },
-   {
-    "product": "한맥 불벅",
-    "qty": 14,
-    "price": 3000,
-    "order": "7",
-    "max": 14
-   },
-   {
-    "product": "한맥 더블버거",
-    "qty": 4,
-    "price": 3500,
-    "order": "8",
-    "max": 4
-   },
-   {
-    "product": "야채김밥",
-    "qty": 5,
-    "price": 4500,
-    "order": "9",
-    "max": 6
-   },
-   {
-    "product": "참치김밥",
-    "qty": 11,
-    "price": 4500,
-    "order": "10",
-    "max": 11
-   },
-   {
-    "product": "매콤제육김밥",
-    "qty": 3,
-    "price": 4500,
-    "order": "11",
-    "max": 4
-   },
-   {
-    "product": "소세지김밥",
-    "qty": 15,
-    "price": 4500,
-    "order": "12",
-    "max": 15
-   },
-   {
-    "product": "진미채김밥",
-    "qty": 7,
-    "price": 4500,
-    "order": "13",
-    "max": 7
-   },
-   {
-    "product": "고기만두",
-    "qty": 3,
-    "price": 2500,
-    "order": "13",
-    "max": 4
-   },
-   {
-    "product": "김치만두",
-    "qty": 8,
-    "price": 2500,
-    "order": "14",
-    "max": 8
-   },
-   {
-    "product": "치즈 핫도그",
-    "qty": 8,
-    "price": 2000,
-    "order": "14",
-    "max": 10
-   },
-   {
-    "product": "매콤떡볶이",
-    "qty": 13,
-    "price": 4500,
-    "order": "15",
-    "max": 13
-   },
-   {
-    "product": "국물떡볶이",
-    "qty": 16,
-    "price": 4500,
-    "order": "16",
-    "max": 16
-   },
-   {
-    "product": "로제떡볶이",
-    "qty": 10,
-    "price": 5000,
-    "order": "16",
-    "max": 11
-   },
-   {
-    "product": "통모짜볼로네제",
-    "qty": 0,
-    "price": 6000,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "뽀모도로스파게티",
-    "qty": 0,
-    "price": 4500,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "김치제육덮밥",
-    "qty": 88,
-    "price": 5000,
-    "order": "0",
-    "max": 88
-   },
-   {
-    "product": "베이컨크림스파게티",
-    "qty": 0,
-    "price": 4500,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "피자치즈",
-    "qty": 0,
-    "price": 1800,
-    "order": "0",
-    "max": 0
-   }
-  ],
-  "냉장": [
-   {
-    "product": "날계란",
-    "qty": 90,
-    "price": 600,
-    "order": "1",
-    "max": 92
-   },
-   {
-    "product": "햇반",
-    "qty": 0,
-    "price": 1200,
-    "order": "1",
-    "max": 0
-   },
-   {
-    "product": "맛김치",
-    "qty": 13,
-    "price": 1500,
-    "order": "2",
-    "max": 13
-   },
-   {
-    "product": "볶음김치",
-    "qty": 17,
-    "price": 1500,
-    "order": "3",
-    "max": 18
-   },
-   {
-    "product": "체다치즈",
-    "qty": 11,
-    "price": 500,
-    "order": "4",
-    "max": 13
-   },
-   {
-    "product": "단무지",
-    "qty": 28,
-    "price": 800,
-    "order": "5",
-    "max": 29
-   },
-   {
-    "product": "김",
-    "qty": 12,
-    "price": 1000,
-    "order": "6",
-    "max": 12
-   },
-   {
-    "product": "스트링 치즈",
-    "qty": 45,
-    "price": 1000,
-    "order": "6",
-    "max": 45
-   },
-   {
-    "product": "의성마늘 소세지",
-    "qty": 7,
-    "price": 2000,
-    "order": "7",
-    "max": 7
-   },
-   {
-    "product": "어묵바",
-    "qty": 15,
-    "price": 2000,
-    "order": "7",
-    "max": 16
-   },
-   {
-    "product": "숯불구이 후랑크",
-    "qty": 5,
-    "price": 2000,
-    "order": "8",
-    "max": 6
-   },
-   {
-    "product": "옥수수수염차",
-    "qty": 8,
-    "price": 2000,
-    "order": "9",
-    "max": 8
-   },
-   {
-    "product": "하늘보리",
-    "qty": 12,
-    "price": 2000,
-    "order": "9",
-    "max": 14
-   },
-   {
-    "product": "포카리스웨트",
-    "qty": 22,
-    "price": 2300,
-    "order": "10",
-    "max": 22
-   },
-   {
-    "product": "파워에이드",
-    "qty": 28,
-    "price": 2300,
-    "order": "11",
-    "max": 28
-   },
-   {
-    "product": "갈아만든배",
-    "qty": 9,
-    "price": 2300,
-    "order": "12",
-    "max": 9
-   },
-   {
-    "product": "조지아",
-    "qty": 0,
-    "price": 2000,
-    "order": "12",
-    "max": 0
-   },
-   {
-    "product": "라면톡",
-    "qty": 18,
-    "price": 1000,
-    "order": "0",
-    "max": 18
-   },
-   {
-    "product": "코카콜라",
-    "qty": 0,
-    "price": 2000,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "펩시",
-    "qty": 0,
-    "price": 2000,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "펩시제로",
-    "qty": 0,
-    "price": 2000,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "칠성사이다",
-    "qty": 0,
-    "price": 2000,
-    "order": "0",
-    "max": 0
-   },
-   {
-    "product": "생수",
-    "qty": 5,
-    "price": 1000,
-    "order": "0",
-    "max": 9
-   }
-  ]
+  "냉동": [],
+  "냉장": []
  },
  "daily": {
   "2026-09-18": {
@@ -12505,10 +12418,32 @@
    }
   },
   "2026-11-29": {
-   "라면1": {
-    "c": 3,
-    "v": 11300,
+   "냉장": {
+    "c": 4,
+    "v": 7000,
     "p": {
+     "생수": {
+      "c": 1,
+      "v": 1000
+     },
+     "숯불구이 후랑크": {
+      "c": 2,
+      "v": 4000
+     },
+     "하늘보리": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "라면1": {
+    "c": 4,
+    "v": 15100,
+    "p": {
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
      "무파마": {
       "c": 1,
       "v": 3800
@@ -12518,6 +12453,24 @@
       "v": 3500
      },
      "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     }
+    }
+   },
+   "라면2": {
+    "c": 3,
+    "v": 11600,
+    "p": {
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "참깨라면": {
       "c": 1,
       "v": 4000
      }
@@ -12536,11 +12489,1173 @@
       "v": 4000
      }
     }
+   }
+  },
+  "2026-11-30": {
+   "냉장": {
+    "c": 9,
+    "v": 11400,
+    "p": {
+     "파워에이드": {
+      "c": 1,
+      "v": 2300
+     },
+     "생수": {
+      "c": 1,
+      "v": 1000
+     },
+     "날계란": {
+      "c": 3,
+      "v": 1800
+     },
+     "포카리스웨트": {
+      "c": 1,
+      "v": 2300
+     },
+     "숯불구이 후랑크": {
+      "c": 1,
+      "v": 2000
+     },
+     "볶음김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     }
+    }
+   },
+   "냉동": {
+    "c": 2,
+    "v": 5000,
+    "p": {
+     "한맥 불벅": {
+      "c": 1,
+      "v": 3000
+     },
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "라면1": {
+    "c": 8,
+    "v": 29900,
+    "p": {
+     "멸치칼국수": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(매운맛)": {
+      "c": 2,
+      "v": 7000
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "진짬뽕": {
+      "c": 2,
+      "v": 8000
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "삼양라면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "라면2": {
+    "c": 6,
+    "v": 23200,
+    "p": {
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "오징어짬뽕": {
+      "c": 2,
+      "v": 7600
+     },
+     "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     },
+     "짜파게티": {
+      "c": 1,
+      "v": 4000
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   }
+  },
+  "2026-12-01": {
+   "냉동": {
+    "c": 13,
+    "v": 34700,
+    "p": {
+     "참치김밥": {
+      "c": 2,
+      "v": 9000
+     },
+     "미니붕어빵(팥)": {
+      "c": 4,
+      "v": 4200
+     },
+     "미니붕어빵(앙금)": {
+      "c": 2,
+      "v": 2000
+     },
+     "야채김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "고기만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "소세지김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "로제떡볶이": {
+      "c": 1,
+      "v": 5000
+     },
+     "한맥 불벅": {
+      "c": 1,
+      "v": 3000
+     }
+    }
+   },
+   "냉장": {
+    "c": 16,
+    "v": 25900,
+    "p": {
+     "생수": {
+      "c": 1,
+      "v": 1000
+     },
+     "옥수수수염차": {
+      "c": 2,
+      "v": 4000
+     },
+     "어묵바": {
+      "c": 5,
+      "v": 10000
+     },
+     "날계란": {
+      "c": 1,
+      "v": 600
+     },
+     "하늘보리": {
+      "c": 4,
+      "v": 8000
+     },
+     "단무지": {
+      "c": 1,
+      "v": 800
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     },
+     "스트링 치즈": {
+      "c": 1,
+      "v": 1000
+     }
+    }
+   },
+   "라면2": {
+    "c": 4,
+    "v": 15500,
+    "p": {
+     "참깨라면": {
+      "c": 1,
+      "v": 4000
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "까르보불닭": {
+      "c": 1,
+      "v": 4200
+     }
+    }
+   },
+   "라면1": {
+    "c": 6,
+    "v": 22400,
+    "p": {
+     "무파마": {
+      "c": 2,
+      "v": 7600
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   }
+  },
+  "2026-12-02": {
+   "냉동": {
+    "c": 7,
+    "v": 18200,
+    "p": {
+     "한맥 더블버거": {
+      "c": 1,
+      "v": 3500
+     },
+     "김치만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "참치김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "고기만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "미니붕어빵(앙금)": {
+      "c": 1,
+      "v": 1200
+     },
+     "오꾸밥(불닭치즈)": {
+      "c": 2,
+      "v": 4000
+     }
+    }
+   },
+   "라면2": {
+    "c": 8,
+    "v": 30500,
+    "p": {
+     "삼양라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "불닭볶음면": {
+      "c": 2,
+      "v": 8000
+     },
+     "신라면": {
+      "c": 2,
+      "v": 7600
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "오징어짬뽕": {
+      "c": 1,
+      "v": 3800
+     },
+     "사리곰탕": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "냉장": {
+    "c": 21,
+    "v": 33700,
+    "p": {
+     "스트링 치즈": {
+      "c": 2,
+      "v": 2000
+     },
+     "체다치즈": {
+      "c": 2,
+      "v": 1000
+     },
+     "하늘보리": {
+      "c": 6,
+      "v": 12000
+     },
+     "옥수수수염차": {
+      "c": 6,
+      "v": 12000
+     },
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "볶음김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "어묵바": {
+      "c": 2,
+      "v": 4000
+     }
+    }
+   },
+   "라면1": {
+    "c": 3,
+    "v": 11600,
+    "p": {
+     "불닭볶음면": {
+      "c": 1,
+      "v": 4000
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "멸치칼국수": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   }
+  },
+  "2026-12-03": {
+   "냉장": {
+    "c": 29,
+    "v": 34500,
+    "p": {
+     "체다치즈": {
+      "c": 4,
+      "v": 2000
+     },
+     "날계란": {
+      "c": 9,
+      "v": 5400
+     },
+     "맛김치": {
+      "c": 3,
+      "v": 4500
+     },
+     "생수": {
+      "c": 1,
+      "v": 1000
+     },
+     "옥수수수염차": {
+      "c": 3,
+      "v": 6000
+     },
+     "하늘보리": {
+      "c": 5,
+      "v": 10000
+     },
+     "단무지": {
+      "c": 2,
+      "v": 1600
+     },
+     "의성마늘 소세지": {
+      "c": 1,
+      "v": 2000
+     },
+     "어묵바": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "냉동": {
+    "c": 10,
+    "v": 21800,
+    "p": {
+     "고기만두": {
+      "c": 2,
+      "v": 5000
+     },
+     "김치만두": {
+      "c": 2,
+      "v": 5000
+     },
+     "로제떡볶이": {
+      "c": 1,
+      "v": 5000
+     },
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     },
+     "미니붕어빵(앙금)": {
+      "c": 3,
+      "v": 3600
+     },
+     "미니붕어빵(팥)": {
+      "c": 1,
+      "v": 1200
+     }
+    }
+   },
+   "라면1": {
+    "c": 8,
+    "v": 29800,
+    "p": {
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "오징어짬뽕": {
+      "c": 3,
+      "v": 11400
+     },
+     "무파마": {
+      "c": 2,
+      "v": 7600
+     },
+     "멸치칼국수": {
+      "c": 1,
+      "v": 3800
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "라면2": {
+    "c": 8,
+    "v": 29400,
+    "p": {
+     "진라면(매운맛)": {
+      "c": 3,
+      "v": 10500
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "짜파게티": {
+      "c": 1,
+      "v": 4000
+     },
+     "신라면": {
+      "c": 2,
+      "v": 7600
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   }
+  },
+  "2026-12-04": {
+   "냉장": {
+    "c": 20,
+    "v": 31200,
+    "p": {
+     "어묵바": {
+      "c": 1,
+      "v": 2000
+     },
+     "볶음김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "옥수수수염차": {
+      "c": 3,
+      "v": 6000
+     },
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "생수": {
+      "c": 2,
+      "v": 2000
+     },
+     "김": {
+      "c": 2,
+      "v": 2000
+     },
+     "하늘보리": {
+      "c": 8,
+      "v": 16000
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     }
+    }
+   },
+   "라면1": {
+    "c": 1,
+    "v": 3800,
+    "p": {
+     "오징어짬뽕": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "냉동": {
+    "c": 9,
+    "v": 42500,
+    "p": {
+     "참치김밥": {
+      "c": 2,
+      "v": 9000
+     },
+     "김치제육덮밥": {
+      "c": 2,
+      "v": 10000
+     },
+     "로제떡볶이": {
+      "c": 2,
+      "v": 10000
+     },
+     "국물떡볶이": {
+      "c": 1,
+      "v": 4500
+     },
+     "야채김밥": {
+      "c": 2,
+      "v": 9000
+     }
+    }
+   },
+   "라면2": {
+    "c": 3,
+    "v": 10500,
+    "p": {
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   }
+  },
+  "2026-12-05": {
+   "냉장": {
+    "c": 16,
+    "v": 28100,
+    "p": {
+     "어묵바": {
+      "c": 2,
+      "v": 4000
+     },
+     "맛김치": {
+      "c": 3,
+      "v": 4500
+     },
+     "생수": {
+      "c": 1,
+      "v": 1000
+     },
+     "날계란": {
+      "c": 1,
+      "v": 600
+     },
+     "하늘보리": {
+      "c": 6,
+      "v": 12000
+     },
+     "옥수수수염차": {
+      "c": 1,
+      "v": 2000
+     },
+     "숯불구이 후랑크": {
+      "c": 1,
+      "v": 2000
+     },
+     "의성마늘 소세지": {
+      "c": 1,
+      "v": 2000
+     }
+    }
    },
    "라면2": {
     "c": 2,
-    "v": 7800,
+    "v": 7300,
     "p": {
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "라면1": {
+    "c": 1,
+    "v": 3800,
+    "p": {
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "냉동": {
+    "c": 2,
+    "v": 7000,
+    "p": {
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     },
+     "김치제육덮밥": {
+      "c": 1,
+      "v": 5000
+     }
+    }
+   }
+  },
+  "2026-12-06": {
+   "냉장": {
+    "c": 13,
+    "v": 15700,
+    "p": {
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "어묵바": {
+      "c": 1,
+      "v": 2000
+     },
+     "스트링 치즈": {
+      "c": 5,
+      "v": 5000
+     },
+     "의성마늘 소세지": {
+      "c": 1,
+      "v": 2000
+     },
+     "생수": {
+      "c": 1,
+      "v": 1000
+     },
+     "숯불구이 후랑크": {
+      "c": 2,
+      "v": 4000
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     }
+    }
+   },
+   "라면1": {
+    "c": 4,
+    "v": 14600,
+    "p": {
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "냉동": {
+    "c": 12,
+    "v": 37600,
+    "p": {
+     "미니붕어빵(앙금)": {
+      "c": 3,
+      "v": 3600
+     },
+     "로제떡볶이": {
+      "c": 1,
+      "v": 5000
+     },
+     "참치김밥": {
+      "c": 2,
+      "v": 9000
+     },
+     "오꾸밥(불닭치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "야채김밥": {
+      "c": 2,
+      "v": 9000
+     },
+     "고기만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "오꾸밥(소불고기)": {
+      "c": 1,
+      "v": 2000
+     },
+     "매콤제육김밥": {
+      "c": 1,
+      "v": 4500
+     }
+    }
+   }
+  },
+  "2026-12-07": {
+   "라면2": {
+    "c": 6,
+    "v": 22700,
+    "p": {
+     "불닭볶음면": {
+      "c": 1,
+      "v": 4000
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "신라면": {
+      "c": 2,
+      "v": 7600
+     },
+     "오징어짬뽕": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "냉동": {
+    "c": 3,
+    "v": 8000,
+    "p": {
+     "한맥 불벅": {
+      "c": 1,
+      "v": 3000
+     },
+     "고기만두": {
+      "c": 2,
+      "v": 5000
+     }
+    }
+   },
+   "냉장": {
+    "c": 11,
+    "v": 11800,
+    "p": {
+     "생수": {
+      "c": 2,
+      "v": 2000
+     },
+     "하늘보리": {
+      "c": 1,
+      "v": 2000
+     },
+     "맛김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "단무지": {
+      "c": 2,
+      "v": 1600
+     },
+     "스트링 치즈": {
+      "c": 1,
+      "v": 1000
+     },
+     "어묵바": {
+      "c": 1,
+      "v": 2000
+     },
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     }
+    }
+   },
+   "라면1": {
+    "c": 2,
+    "v": 7300,
+    "p": {
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   }
+  },
+  "2026-12-08": {
+   "냉동": {
+    "c": 3,
+    "v": 8200,
+    "p": {
+     "김치만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "야채김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "미니붕어빵(팥)": {
+      "c": 1,
+      "v": 1200
+     }
+    }
+   },
+   "냉장": {
+    "c": 15,
+    "v": 21100,
+    "p": {
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "파워에이드": {
+      "c": 1,
+      "v": 2300
+     },
+     "옥수수수염차": {
+      "c": 2,
+      "v": 4000
+     },
+     "하늘보리": {
+      "c": 2,
+      "v": 4000
+     },
+     "볶음김치": {
+      "c": 2,
+      "v": 3000
+     },
+     "생수": {
+      "c": 3,
+      "v": 3000
+     },
+     "단무지": {
+      "c": 2,
+      "v": 1600
+     },
+     "어묵바": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "라면2": {
+    "c": 4,
+    "v": 14600,
+    "p": {
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "삼양라면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "라면1": {
+    "c": 5,
+    "v": 19100,
+    "p": {
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     },
+     "참깨라면": {
+      "c": 1,
+      "v": 4000
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   }
+  },
+  "2026-12-09": {
+   "냉장": {
+    "c": 10,
+    "v": 13400,
+    "p": {
+     "날계란": {
+      "c": 3,
+      "v": 1800
+     },
+     "옥수수수염차": {
+      "c": 1,
+      "v": 2000
+     },
+     "포카리스웨트": {
+      "c": 1,
+      "v": 2300
+     },
+     "하늘보리": {
+      "c": 2,
+      "v": 4000
+     },
+     "생수": {
+      "c": 1,
+      "v": 1000
+     },
+     "단무지": {
+      "c": 1,
+      "v": 800
+     },
+     "맛김치": {
+      "c": 1,
+      "v": 1500
+     }
+    }
+   },
+   "냉동": {
+    "c": 8,
+    "v": 15000,
+    "p": {
+     "소세지김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "고기만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "미니붕어빵(팥)": {
+      "c": 4,
+      "v": 4800
+     },
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     },
+     "미니붕어빵(앙금)": {
+      "c": 1,
+      "v": 1200
+     }
+    }
+   },
+   "라면2": {
+    "c": 8,
+    "v": 29900,
+    "p": {
+     "무파마": {
+      "c": 3,
+      "v": 11400
+     },
+     "참깨라면": {
+      "c": 1,
+      "v": 4000
+     },
+     "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     },
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "안성탕면": {
+      "c": 2,
+      "v": 7000
+     }
+    }
+   },
+   "라면1": {
+    "c": 4,
+    "v": 14800,
+    "p": {
+     "불닭볶음면": {
+      "c": 1,
+      "v": 4000
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "삼양라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   }
+  },
+  "2026-12-10": {
+   "냉동": {
+    "c": 14,
+    "v": 47200,
+    "p": {
+     "미니붕어빵(앙금)": {
+      "c": 1,
+      "v": 1200
+     },
+     "오꾸밥(불닭치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "야채김밥": {
+      "c": 2,
+      "v": 9000
+     },
+     "참치김밥": {
+      "c": 4,
+      "v": 18000
+     },
+     "고기만두": {
+      "c": 3,
+      "v": 7500
+     },
+     "오꾸밥(소불고기)": {
+      "c": 1,
+      "v": 2000
+     },
+     "김치만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "로제떡볶이": {
+      "c": 1,
+      "v": 5000
+     }
+    }
+   },
+   "냉장": {
+    "c": 6,
+    "v": 9200,
+    "p": {
+     "어묵바": {
+      "c": 2,
+      "v": 4000
+     },
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "하늘보리": {
+      "c": 2,
+      "v": 4000
+     }
+    }
+   },
+   "라면1": {
+    "c": 4,
+    "v": 14600,
+    "p": {
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "진라면(순한맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "라면2": {
+    "c": 4,
+    "v": 14900,
+    "p": {
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(순한맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "무파마": {
+      "c": 2,
+      "v": 7600
+     }
+    }
+   }
+  },
+  "2026-12-11": {
+   "라면1": {
+    "c": 9,
+    "v": 33800,
+    "p": {
+     "신라면": {
+      "c": 4,
+      "v": 15200
+     },
+     "열라면": {
+      "c": 2,
+      "v": 7000
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
      "너구리": {
       "c": 1,
       "v": 3800
@@ -12552,12 +13667,1092 @@
     }
    },
    "냉장": {
+    "c": 27,
+    "v": 32900,
+    "p": {
+     "날계란": {
+      "c": 6,
+      "v": 3600
+     },
+     "생수": {
+      "c": 7,
+      "v": 7000
+     },
+     "어묵바": {
+      "c": 3,
+      "v": 6000
+     },
+     "볶음김치": {
+      "c": 2,
+      "v": 3000
+     },
+     "맛김치": {
+      "c": 4,
+      "v": 6000
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     },
+     "단무지": {
+      "c": 1,
+      "v": 800
+     },
+     "옥수수수염차": {
+      "c": 1,
+      "v": 2000
+     },
+     "의성마늘 소세지": {
+      "c": 2,
+      "v": 4000
+     }
+    }
+   },
+   "냉동": {
+    "c": 10,
+    "v": 30500,
+    "p": {
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     },
+     "오꾸밥(불닭치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "오꾸밥(참치마요)": {
+      "c": 3,
+      "v": 6000
+     },
+     "참치김밥": {
+      "c": 2,
+      "v": 9000
+     },
+     "고기만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "야채김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "매콤제육김밥": {
+      "c": 1,
+      "v": 4500
+     }
+    }
+   },
+   "라면2": {
+    "c": 13,
+    "v": 48700,
+    "p": {
+     "사리곰탕": {
+      "c": 2,
+      "v": 7600
+     },
+     "무파마": {
+      "c": 3,
+      "v": 11400
+     },
+     "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(순한맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "신라면": {
+      "c": 3,
+      "v": 11400
+     }
+    }
+   }
+  },
+  "2026-12-12": {
+   "냉동": {
     "c": 1,
     "v": 2000,
+    "p": {
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "냉장": {
+    "c": 12,
+    "v": 12800,
+    "p": {
+     "생수": {
+      "c": 4,
+      "v": 4000
+     },
+     "맛김치": {
+      "c": 2,
+      "v": 3000
+     },
+     "날계란": {
+      "c": 3,
+      "v": 1800
+     },
+     "라면톡": {
+      "c": 1,
+      "v": 1000
+     },
+     "옥수수수염차": {
+      "c": 1,
+      "v": 2000
+     },
+     "스트링 치즈": {
+      "c": 1,
+      "v": 1000
+     }
+    }
+   },
+   "라면2": {
+    "c": 2,
+    "v": 7300,
+    "p": {
+     "진라면(순한맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "라면1": {
+    "c": 2,
+    "v": 7500,
+    "p": {
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     },
+     "짜파게티": {
+      "c": 1,
+      "v": 4000
+     }
+    }
+   }
+  },
+  "2026-12-13": {
+   "냉동": {
+    "c": 5,
+    "v": 16000,
+    "p": {
+     "오꾸밥(불닭치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "고기만두": {
+      "c": 2,
+      "v": 5000
+     },
+     "참치김밥": {
+      "c": 2,
+      "v": 9000
+     }
+    }
+   },
+   "라면2": {
+    "c": 5,
+    "v": 18500,
+    "p": {
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     },
+     "진라면(매운맛)": {
+      "c": 2,
+      "v": 7000
+     },
+     "까르보불닭": {
+      "c": 1,
+      "v": 4200
+     }
+    }
+   },
+   "라면1": {
+    "c": 3,
+    "v": 11300,
+    "p": {
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     },
+     "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     }
+    }
+   },
+   "냉장": {
+    "c": 6,
+    "v": 7400,
+    "p": {
+     "옥수수수염차": {
+      "c": 2,
+      "v": 4000
+     },
+     "날계란": {
+      "c": 1,
+      "v": 600
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     },
+     "볶음김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "단무지": {
+      "c": 1,
+      "v": 800
+     }
+    }
+   }
+  },
+  "2026-12-14": {
+   "냉장": {
+    "c": 13,
+    "v": 14300,
+    "p": {
+     "생수": {
+      "c": 3,
+      "v": 3000
+     },
+     "숯불구이 후랑크": {
+      "c": 1,
+      "v": 2000
+     },
+     "날계란": {
+      "c": 5,
+      "v": 3000
+     },
+     "볶음김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "갈아만든배": {
+      "c": 1,
+      "v": 2300
+     },
+     "하늘보리": {
+      "c": 1,
+      "v": 2000
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     }
+    }
+   },
+   "라면2": {
+    "c": 8,
+    "v": 29700,
+    "p": {
+     "오징어짬뽕": {
+      "c": 2,
+      "v": 7600
+     },
+     "짜파게티": {
+      "c": 1,
+      "v": 4000
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(순한맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "삼양라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "냉동": {
+    "c": 5,
+    "v": 13500,
+    "p": {
+     "오꾸밥(참치마요)": {
+      "c": 1,
+      "v": 2000
+     },
+     "고기만두": {
+      "c": 2,
+      "v": 5000
+     },
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     },
+     "참치김밥": {
+      "c": 1,
+      "v": 4500
+     }
+    }
+   },
+   "라면1": {
+    "c": 3,
+    "v": 10500,
+    "p": {
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     },
+     "진라면(매운맛)": {
+      "c": 2,
+      "v": 7000
+     }
+    }
+   }
+  },
+  "2026-12-15": {
+   "라면2": {
+    "c": 4,
+    "v": 14600,
+    "p": {
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(매운맛)": {
+      "c": 2,
+      "v": 7000
+     }
+    }
+   },
+   "냉장": {
+    "c": 8,
+    "v": 8700,
+    "p": {
+     "생수": {
+      "c": 4,
+      "v": 4000
+     },
+     "맛김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "숯불구이 후랑크": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "라면1": {
+    "c": 6,
+    "v": 22100,
+    "p": {
+     "짜파게티": {
+      "c": 1,
+      "v": 4000
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(매운맛)": {
+      "c": 3,
+      "v": 10500
+     }
+    }
+   },
+   "냉동": {
+    "c": 13,
+    "v": 37000,
+    "p": {
+     "오꾸밥(불닭치즈)": {
+      "c": 2,
+      "v": 4000
+     },
+     "참치김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "오꾸밥(참치마요)": {
+      "c": 2,
+      "v": 4000
+     },
+     "고기만두": {
+      "c": 2,
+      "v": 5000
+     },
+     "한맥 더블버거": {
+      "c": 3,
+      "v": 10500
+     },
+     "김치만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "오꾸밥(김치치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "매콤제육김밥": {
+      "c": 1,
+      "v": 4500
+     }
+    }
+   }
+  },
+  "2026-12-16": {
+   "냉동": {
+    "c": 4,
+    "v": 10000,
+    "p": {
+     "한맥 더블버거": {
+      "c": 1,
+      "v": 3500
+     },
+     "오꾸밥(불닭치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "김치만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "오꾸밥(김치치즈)": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "냉장": {
+    "c": 22,
+    "v": 28200,
+    "p": {
+     "날계란": {
+      "c": 6,
+      "v": 3600
+     },
+     "체다치즈": {
+      "c": 2,
+      "v": 1000
+     },
+     "맛김치": {
+      "c": 2,
+      "v": 3000
+     },
+     "갈아만든배": {
+      "c": 1,
+      "v": 2300
+     },
+     "스트링 치즈": {
+      "c": 1,
+      "v": 1000
+     },
+     "볶음김치": {
+      "c": 2,
+      "v": 3000
+     },
+     "파워에이드": {
+      "c": 1,
+      "v": 2300
+     },
+     "생수": {
+      "c": 2,
+      "v": 2000
+     },
+     "하늘보리": {
+      "c": 3,
+      "v": 6000
+     },
+     "의성마늘 소세지": {
+      "c": 2,
+      "v": 4000
+     }
+    }
+   },
+   "라면1": {
+    "c": 4,
+    "v": 14000,
+    "p": {
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "안성탕면": {
+      "c": 2,
+      "v": 7000
+     },
+     "진라면(순한맛)": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "라면2": {
+    "c": 7,
+    "v": 26700,
+    "p": {
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "진짬뽕": {
+      "c": 1,
+      "v": 4000
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "참깨라면": {
+      "c": 1,
+      "v": 4000
+     },
+     "오징어짬뽕": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   }
+  },
+  "2026-12-17": {
+   "냉동": {
+    "c": 1,
+    "v": 2500,
+    "p": {
+     "김치만두": {
+      "c": 1,
+      "v": 2500
+     }
+    }
+   },
+   "냉장": {
+    "c": 11,
+    "v": 12400,
+    "p": {
+     "볶음김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "체다치즈": {
+      "c": 1,
+      "v": 500
+     },
+     "포카리스웨트": {
+      "c": 1,
+      "v": 2300
+     },
+     "날계란": {
+      "c": 3,
+      "v": 1800
+     },
+     "파워에이드": {
+      "c": 1,
+      "v": 2300
+     },
+     "생수": {
+      "c": 3,
+      "v": 3000
+     },
+     "스트링 치즈": {
+      "c": 1,
+      "v": 1000
+     }
+    }
+   },
+   "라면1": {
+    "c": 5,
+    "v": 18300,
+    "p": {
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "삼양라면": {
+      "c": 2,
+      "v": 7000
+     },
+     "불닭볶음면": {
+      "c": 1,
+      "v": 4000
+     }
+    }
+   },
+   "라면2": {
+    "c": 5,
+    "v": 18900,
+    "p": {
+     "참깨라면": {
+      "c": 1,
+      "v": 4000
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "사리곰탕": {
+      "c": 1,
+      "v": 3800
+     },
+     "오징어짬뽕": {
+      "c": 1,
+      "v": 3800
+     },
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   }
+  },
+  "2026-12-18": {
+   "냉장": {
+    "c": 26,
+    "v": 31300,
+    "p": {
+     "생수": {
+      "c": 7,
+      "v": 7000
+     },
+     "포카리스웨트": {
+      "c": 1,
+      "v": 2300
+     },
+     "날계란": {
+      "c": 6,
+      "v": 3600
+     },
+     "체다치즈": {
+      "c": 2,
+      "v": 1000
+     },
+     "어묵바": {
+      "c": 1,
+      "v": 2000
+     },
+     "라면톡": {
+      "c": 1,
+      "v": 1000
+     },
+     "맛김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "갈아만든배": {
+      "c": 2,
+      "v": 4600
+     },
+     "하늘보리": {
+      "c": 3,
+      "v": 6000
+     },
+     "볶음김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "단무지": {
+      "c": 1,
+      "v": 800
+     }
+    }
+   },
+   "라면2": {
+    "c": 10,
+    "v": 37500,
+    "p": {
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     },
+     "신라면": {
+      "c": 3,
+      "v": 11400
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "까르보불닭": {
+      "c": 1,
+      "v": 4200
+     },
+     "오징어짬뽕": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     },
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "냉동": {
+    "c": 6,
+    "v": 18500,
+    "p": {
+     "고기만두": {
+      "c": 3,
+      "v": 7500
+     },
+     "국물떡볶이": {
+      "c": 1,
+      "v": 4500
+     },
+     "치즈 핫도그": {
+      "c": 1,
+      "v": 2000
+     },
+     "참치김밥": {
+      "c": 1,
+      "v": 4500
+     }
+    }
+   },
+   "라면1": {
+    "c": 7,
+    "v": 26000,
+    "p": {
+     "무파마": {
+      "c": 2,
+      "v": 7600
+     },
+     "멸치칼국수": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "삼양라면": {
+      "c": 2,
+      "v": 7000
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   }
+  },
+  "2026-12-19": {
+   "냉장": {
+    "c": 9,
+    "v": 11200,
+    "p": {
+     "숯불구이 후랑크": {
+      "c": 1,
+      "v": 2000
+     },
+     "의성마늘 소세지": {
+      "c": 1,
+      "v": 2000
+     },
+     "스트링 치즈": {
+      "c": 2,
+      "v": 2000
+     },
+     "날계란": {
+      "c": 2,
+      "v": 1200
+     },
+     "생수": {
+      "c": 2,
+      "v": 2000
+     },
+     "하늘보리": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "라면2": {
+    "c": 6,
+    "v": 22900,
+    "p": {
+     "까르보불닭": {
+      "c": 1,
+      "v": 4200
+     },
+     "신라면": {
+      "c": 2,
+      "v": 7600
+     },
+     "진라면(매운맛)": {
+      "c": 1,
+      "v": 3500
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     },
+     "무파마": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "냉동": {
+    "c": 9,
+    "v": 22200,
+    "p": {
+     "참치김밥": {
+      "c": 1,
+      "v": 4500
+     },
+     "오꾸밥(김치치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "치즈 핫도그": {
+      "c": 2,
+      "v": 4000
+     },
+     "오꾸밥(소불고기)": {
+      "c": 2,
+      "v": 4000
+     },
+     "미니붕어빵(팥)": {
+      "c": 1,
+      "v": 1200
+     },
+     "매콤떡볶이": {
+      "c": 1,
+      "v": 4500
+     },
+     "오꾸밥(참치마요)": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "라면1": {
+    "c": 1,
+    "v": 3500,
+    "p": {
+     "진라면(순한맛)": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   }
+  },
+  "2026-12-20": {
+   "냉장": {
+    "c": 6,
+    "v": 7300,
+    "p": {
+     "스트링 치즈": {
+      "c": 3,
+      "v": 3000
+     },
+     "옥수수수염차": {
+      "c": 1,
+      "v": 2000
+     },
+     "맛김치": {
+      "c": 1,
+      "v": 1500
+     },
+     "단무지": {
+      "c": 1,
+      "v": 800
+     }
+    }
+   },
+   "라면1": {
+    "c": 2,
+    "v": 7600,
+    "p": {
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     },
+     "너구리": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   },
+   "냉동": {
+    "c": 3,
+    "v": 6500,
+    "p": {
+     "김치만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "오꾸밥(김치치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "오꾸밥(소불고기)": {
+      "c": 1,
+      "v": 2000
+     }
+    }
+   },
+   "라면2": {
+    "c": 3,
+    "v": 11400,
+    "p": {
+     "너구리": {
+      "c": 2,
+      "v": 7600
+     },
+     "신라면": {
+      "c": 1,
+      "v": 3800
+     }
+    }
+   }
+  },
+  "2026-12-21": {
+   "냉장": {
+    "c": 6,
+    "v": 5900,
     "p": {
      "하늘보리": {
       "c": 1,
       "v": 2000
+     },
+     "단무지": {
+      "c": 1,
+      "v": 800
+     },
+     "체다치즈": {
+      "c": 2,
+      "v": 1000
+     },
+     "날계란": {
+      "c": 1,
+      "v": 600
+     },
+     "맛김치": {
+      "c": 1,
+      "v": 1500
+     }
+    }
+   },
+   "라면1": {
+    "c": 1,
+    "v": 3500,
+    "p": {
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "라면2": {
+    "c": 6,
+    "v": 21600,
+    "p": {
+     "안성탕면": {
+      "c": 1,
+      "v": 3500
+     },
+     "너구리": {
+      "c": 2,
+      "v": 7600
+     },
+     "삼양라면": {
+      "c": 2,
+      "v": 7000
+     },
+     "열라면": {
+      "c": 1,
+      "v": 3500
+     }
+    }
+   },
+   "냉동": {
+    "c": 5,
+    "v": 9900,
+    "p": {
+     "미니붕어빵(팥)": {
+      "c": 1,
+      "v": 1200
+     },
+     "미니붕어빵(앙금)": {
+      "c": 1,
+      "v": 1200
+     },
+     "고기만두": {
+      "c": 1,
+      "v": 2500
+     },
+     "오꾸밥(김치치즈)": {
+      "c": 1,
+      "v": 2000
+     },
+     "한맥 불벅": {
+      "c": 1,
+      "v": 3000
      }
     }
    }
