@@ -54,6 +54,13 @@ PLATFORMS = {
         "always_detail": True,
         "detail_json": True,
         "detail_path": "/opener/kiosk/store_name.do",   # id=Store_Nm & ordern=주문번호 → 품목 JSON
+        # 재고(상품수정) 화면이 새 JSON API로 전면 교체됨(2026-12). 표 긁기 대신 API 직접 호출.
+        "stock_json":   True,
+        "stock_list":   "/opener/kiosk/ipgopro.do",   # GET id=코드 → 상품 목록(no,product,quan,price,seq,exdate)
+        "stock_update": "/opener/kiosk/proup.do",     # POST id=코드, JSON 배열(바뀐 상품 전체 레코드)
+        "stock_delete": "/opener/kiosk/prodele.do",   # GET id,apikey,no
+        "stock_add":    "/opener/kiosk/ipgost.do",    # GET id,apikey,product,quan,price
+        "stock_open":   "/opener/kiosk/opendr.do",    # GET id,apikey,ac=5,ms=0 (키오스크 반영)
     },
 }
 
@@ -107,9 +114,52 @@ STOCK_JS = r"""
 }
 """
 
+# 새 오프너(냉장/냉동) 재고 API 호출용 ── 브라우저 컨텍스트(세션/쿠키)에서 fetch
+STOCK_FETCH_JS = r"""
+(args) => {
+  const [url, id] = args;
+  return fetch(url + '?id=' + encodeURIComponent(id) + '&_=' + Date.now(),
+               {headers:{'X-Requested-With':'XMLHttpRequest'}})
+    .then(r => r.json()).catch(e => ({__err: String(e)}));
+}
+"""
+STOCK_POST_JS = r"""
+(args) => {
+  const [url, id, body] = args;
+  return fetch(url + '?id=' + encodeURIComponent(id), {
+    method: 'POST', headers: {'Content-Type': 'application/json; charset=utf-8'}, body: body
+  }).then(r => r.text()).then(t => ({ok: true, text: t})).catch(e => ({ok: false, text: String(e)}));
+}
+"""
+STOCK_GET_JS = r"""
+(args) => {
+  const [url, params] = args;
+  const qs = Object.keys(params).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k])).join('&');
+  return fetch(url + '?' + qs, {headers: {'X-Requested-With': 'XMLHttpRequest'}})
+    .then(r => r.text()).then(t => ({ok: true, text: t})).catch(e => ({ok: false, text: String(e)}));
+}
+"""
+
+def _rows_from_ipgopro(res):
+    """ipgopro.do JSON → [{product, qty, price, order, no}] (게이지/표시용)."""
+    out = []
+    if not isinstance(res, list): return out
+    for r in res:
+        if not isinstance(r, dict): continue
+        name = (r.get("product") or "").strip()
+        if not name: continue
+        try: qty = int(re.sub(r"\D", "", str(r.get("quan") or "0")) or "0")
+        except Exception: qty = 0
+        try: price = int(re.sub(r"\D", "", str(r.get("price") or "0")) or "0")
+        except Exception: price = None
+        out.append({"product": name, "qty": qty, "price": price,
+                    "order": str(r.get("seq") or ""), "no": str(r.get("no") or "")})
+    return out
+
 
 def read_all_stock():
-    """각 기계의 '재고 및 수정' 페이지를 열어 상품·수량을 읽는다(읽기 전용)."""
+    """각 기계의 재고(상품·수량·가격)를 읽는다(읽기 전용).
+    벤딩페이(라면)=편집 페이지 표를 읽고, 오프너(냉장/냉동)=새 JSON API로 읽는다."""
     try:
         from playwright.sync_api import sync_playwright
     except Exception:
@@ -124,9 +174,18 @@ def read_all_stock():
                 try:
                     pg.goto(plat["machine"].format(code=code), wait_until="networkidle", timeout=45000)
                     pg.wait_for_timeout(600)
-                    pg.goto(plat["stock"], wait_until="networkidle", timeout=45000)
-                    pg.wait_for_timeout(800)
-                    out[name] = pg.evaluate(STOCK_JS, EDIT[plat_key]["cols"])
+                    if plat.get("stock_json"):
+                        store = pg.evaluate("() => localStorage.getItem('Store_Nm')") or code
+                        res = pg.evaluate(STOCK_FETCH_JS, [plat["stock_list"], store])
+                        rows = _rows_from_ipgopro(res)
+                        if not rows:                       # 한 번 비면 잠깐 뒤 재시도
+                            pg.wait_for_timeout(1000)
+                            rows = _rows_from_ipgopro(pg.evaluate(STOCK_FETCH_JS, [plat["stock_list"], store]))
+                        out[name] = rows
+                    else:
+                        pg.goto(plat["stock"], wait_until="networkidle", timeout=45000)
+                        pg.wait_for_timeout(800)
+                        out[name] = pg.evaluate(STOCK_JS, EDIT[plat_key]["cols"])
                 except Exception as e:
                     log(f"[{name}] 재고 읽기 실패: {e}")
         finally:
@@ -203,6 +262,94 @@ def _sets_for_add(add_cols, ch):
     return s
 
 
+def _write_stock_json(machine, code, plat, changes):
+    """오프너(냉장/냉동) 새 재고 API로 수정/삭제/추가.
+    수정=proup.do(JSON POST, apikey 불필요), 삭제=prodele.do, 추가=ipgost.do(둘 다 apikey 필요).
+    changes: [{action:'update'|'delete'|'add', oldName, order, name, qty, price}]"""
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        return [{"action": c.get("action"), "name": c.get("name"), "ok": False, "msg": "Playwright 없음"} for c in changes]
+
+    def _raw(res): return res if isinstance(res, list) else []
+
+    results = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(headless=True)
+        pg = b.new_context(ignore_https_errors=True).new_page()
+        try:
+            pg.goto(plat["machine"].format(code=code), wait_until="networkidle", timeout=45000)
+            pg.wait_for_timeout(500)
+            store = pg.evaluate("() => localStorage.getItem('Store_Nm')") or code
+            apikey = pg.evaluate("() => localStorage.getItem('apikey')") or ""
+
+            def cur_map():
+                m = {}
+                for r in _raw(pg.evaluate(STOCK_FETCH_JS, [plat["stock_list"], store])):
+                    if isinstance(r, dict):
+                        m[(r.get("product") or "").strip()] = r
+                return m
+
+            byname = cur_map()
+            updates = []   # (표시이름, 전체레코드)
+            for ch in changes:
+                act = ch.get("action")
+                key = (ch.get("oldName") or ch.get("name") or "").strip()
+                rec = byname.get(key)
+                if act == "delete":
+                    if not rec:
+                        results.append({"action": act, "name": ch.get("oldName"), "ok": False, "msg": "상품 없음"}); continue
+                    r = pg.evaluate(STOCK_GET_JS, [plat["stock_delete"],
+                                                   {"id": store, "apikey": apikey, "no": rec.get("no")}])
+                    txt = (r or {}).get("text", "") or ""
+                    ok = bool((r or {}).get("ok")) and ("권한" not in txt)
+                    results.append({"action": act, "name": ch.get("oldName"), "ok": ok,
+                                    "msg": "삭제됨" if ok else f"실패({(txt[:20] or '권한/apikey')})"})
+                elif act == "add":
+                    r = pg.evaluate(STOCK_GET_JS, [plat["stock_add"],
+                                                   {"id": store, "apikey": apikey, "product": ch.get("name"),
+                                                    "quan": str(int(ch.get("qty") or 0)), "price": str(int(ch.get("price") or 0))}])
+                    txt = (r or {}).get("text", "") or ""
+                    ok = bool((r or {}).get("ok")) and ("권한" not in txt) and ("실패" not in txt)
+                    results.append({"action": act, "name": ch.get("name"), "ok": ok,
+                                    "msg": "추가됨" if ok else f"실패({(txt[:20] or '권한/apikey')})"})
+                else:  # update (수량·가격·상품명·순서)
+                    if not rec:
+                        results.append({"action": act, "name": ch.get("name"), "ok": False, "msg": "상품 없음"}); continue
+                    try:
+                        seq = int(ch["order"]) if str(ch.get("order") or "").strip() else int(re.sub(r"\D", "", str(rec.get("seq") or "0")) or "0")
+                    except Exception:
+                        seq = 0
+                    full = {"no": rec.get("no"), "seq": seq,
+                            "product": ch.get("name") or rec.get("product"),
+                            "quan": str(int(ch.get("qty") or 0)),
+                            "exdate": rec.get("exdate") or "없음",
+                            "price": int(ch.get("price") or 0)}
+                    updates.append((full["product"], full))
+
+            if updates:
+                body = json.dumps([f for _, f in updates], ensure_ascii=False)
+                r = pg.evaluate(STOCK_POST_JS, [plat["stock_update"], store, body])
+                txt = (r or {}).get("text", "") or ""
+                posted = bool((r or {}).get("ok")) and ("권한" not in txt)
+                pg.wait_for_timeout(600)
+                after = cur_map()
+                for nm, full in updates:
+                    rec2 = after.get((nm or "").strip())
+                    ok = posted and rec2 is not None and str(rec2.get("quan")) == str(full["quan"])
+                    results.append({"action": "update", "name": nm, "ok": ok,
+                                    "msg": "반영됨" if ok else f"실패({(txt[:20] or '확인불가')})"})
+                # 키오스크 화면 반영(apikey 없으면 실패할 수 있으나 DB 저장은 이미 끝남)
+                try:
+                    pg.evaluate(STOCK_GET_JS, [plat["stock_open"],
+                                               {"id": store, "apikey": apikey, "ac": "5", "ms": "0"}])
+                except Exception:
+                    pass
+        finally:
+            b.close()
+    return results
+
+
 def write_stock(machine, changes):
     """changes: [{action:'update'|'delete'|'add', oldName, order,name,qty,price}]
     실제 편집 페이지에서 행을 찾아 수정/삭제/추가한다. 마지막에 다시 읽어 확인."""
@@ -214,6 +361,10 @@ def write_stock(machine, changes):
     if machine not in minfo:
         return [{"action": c.get("action"), "name": c.get("name"), "ok": False, "msg": "기계 없음"} for c in changes]
     code, plat_key = minfo[machine]; plat = PLATFORMS[plat_key]; ed = EDIT[plat_key]
+    if plat.get("stock_json"):                     # 오프너(냉장/냉동) = 새 JSON API 방식
+        res = _write_stock_json(machine, code, plat, changes)
+        LAST_STOCK_RESET()
+        return res
     ops = []
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
