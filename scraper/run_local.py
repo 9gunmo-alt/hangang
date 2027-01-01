@@ -79,7 +79,7 @@ MAX_PATH = os.path.join(HERE, "stock_max.json")   # 상품별 역대/설정 최�
 def load_max():
     try:
         with open(MAX_PATH, encoding="utf-8") as f: return json.load(f)
-    except Exception: return {}
+    except Exception: return _json_from_git("scraper/stock_max.json") or {}
 def save_max(m):
     try:
         with open(MAX_PATH, "w", encoding="utf-8") as f: json.dump(m, f, ensure_ascii=False)
@@ -768,9 +768,17 @@ def build():
 
 
 def current_data():
+    """지금 data.json. 파일이 깨졌으면(깃 충돌 표시 등) 마지막 정상 커밋 값 → 옛날 매출 백업이 사라지지 않게."""
     try:
         with open(DATA_PATH, encoding="utf-8") as f: return json.load(f)
-    except Exception: return None
+    except Exception: return _json_from_git("docs/data.json")
+
+
+def _json_from_git(path):
+    for ref in ("HEAD", "origin/main"):
+        try: return json.loads(git("show", f"{ref}:{path}").stdout)
+        except Exception: pass
+    return None
 
 
 def git(*args):
@@ -778,45 +786,94 @@ def git(*args):
                           encoding="utf-8", errors="replace")
 
 
+# 봇이 스스로 고쳐 쓰는 파일들. 깃에서 부딪혀도 이 노트북 값을 쓰면 된다.
+BOT_FILES = ("docs/data.json", "scraper/stock_max.json", "scraper/error.log")
+PUSH_PENDING = True    # 아직 깃허브에 못 올린 내용이 있을 수 있음(시작할 때 한 번은 확인)
+
+
+def _unmerged():
+    return [x for x in (git("-c", "core.quotepath=off", "diff", "--name-only", "--diff-filter=U").stdout or "").splitlines() if x]
+
+
 def _git_unstick():
-    """pull 이 꼬여서 멈춘 상태(rebase 중, 오래된 잠금 파일)가 있으면 풀어 줌 → 매출이 조용히 안 올라가는 일 방지."""
+    """깃이 꼬여서 멈춘 상태(rebase/merge 중, 충돌 남은 파일, 오래된 잠금 파일)를 풀어 줌
+    → 매출이 조용히 안 올라가는 일 방지."""
     gd = os.path.join(REPO, ".git")
     try:
-        if os.path.isdir(os.path.join(gd, "rebase-merge")) or os.path.isdir(os.path.join(gd, "rebase-apply")):
-            git("rebase", "--abort"); log("멈춰 있던 git rebase 를 되돌림")
         lk = os.path.join(gd, "index.lock")
         if os.path.exists(lk) and time.time() - os.path.getmtime(lk) > 600:
             os.remove(lk); log("오래된 git 잠금 파일 지움")
+        if os.path.isdir(os.path.join(gd, "rebase-merge")) or os.path.isdir(os.path.join(gd, "rebase-apply")):
+            git("rebase", "--abort"); log("멈춰 있던 git rebase 를 되돌림")
+        if os.path.exists(os.path.join(gd, "MERGE_HEAD")):
+            git("merge", "--abort"); log("멈춰 있던 git merge 를 되돌림")
+        for path in _unmerged():
+            full = os.path.join(REPO, *path.split("/"))
+            try:
+                with open(full, "rb") as f: body = f.read()
+            except OSError: body = None
+            git("reset", "-q", "--", path)              # 충돌 표시만 해제 (파일 내용은 그대로)
+            if body is None or b"<<<<<<< " in body:     # 내용까지 섞였으면 정상본으로
+                if body is not None and path not in BOT_FILES:
+                    bd = os.path.join(gd, "conflict-backup"); os.makedirs(bd, exist_ok=True)
+                    with open(os.path.join(bd, time.strftime("%Y%m%d_%H%M%S_") + os.path.basename(path)), "wb") as f: f.write(body)
+                git("checkout", "HEAD", "--", path)
+                if path == "scraper/stock_max.json" and STOCK_MAX: save_max(STOCK_MAX)
+            log("깃 충돌 정리:", path)
     except Exception as e:
         log("git 상태 정리 실패:", e)
 
 
+def _pull():
+    """깃허브의 새 내용을 받는다. 봇이 계속 바꾸는 파일은 잠깐 치워 뒀다가 되돌려서 충돌이 안 나게."""
+    keep = {}
+    for path in BOT_FILES[1:]:
+        full = os.path.join(REPO, *path.split("/"))
+        if git("diff", "--quiet", "--", path).returncode == 1 and os.path.exists(full):
+            with open(full, "rb") as f: keep[full] = f.read()
+            git("checkout", "--", path)
+    try:
+        # theirs = 지금 올리려는 봇 커밋
+        pl = git("pull", "--rebase", "-X", "theirs", "--autostash")
+        _git_unstick()
+    finally:
+        for full, body in keep.items():
+            with open(full, "wb") as f: f.write(body)
+    if pl.returncode != 0:
+        log("pull 실패:", ((pl.stderr or "") or (pl.stdout or "")).strip()[:300])
+    return pl.returncode == 0
+
+
 def push_if_changed(tx, daily):
+    global PUSH_PENDING
     _git_unstick()     # 파일 쓰기 전에 (되돌리기가 새로 쓴 data.json 을 덮지 않게)
     prev = current_data()
-    if prev and prev.get("transactions") == tx and prev.get("stock") == STOCK and prev.get("daily") == daily:
+    same = bool(prev and prev.get("transactions") == tx and prev.get("stock") == STOCK and prev.get("daily") == daily)
+    if same and not PUSH_PENDING:
         return False  # 매출·재고·백업 모두 변화 없음 → 커밋 안 함
-    data = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"),
-            "machines": [m[0] for m in MACHINES], "transactions": tx, "stock": STOCK, "daily": daily}
-    with open(DATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
-    git("add", "docs/data.json")
-    c = git("commit", "-m", "매출/재고 갱신 [skip ci]")
-    if "nothing to commit" in ((c.stdout or "") + (c.stderr or "")): return False
-    pl = git("pull", "--rebase", "--autostash")
-    if pl.returncode != 0:
-        # data.json 은 봇만 쓰는 파일 → 부딪히면 봇의 최신 값으로 (theirs = 지금 올리려는 봇 커밋)
-        _git_unstick()
-        pl = git("pull", "--rebase", "-X", "theirs", "--autostash")
-        if pl.returncode != 0:
-            log("pull 실패 → 되돌리고 다음에 다시:", ((pl.stderr or "") or (pl.stdout or "")).strip()[:160])
-            _git_unstick()
-            return False
-        log("data.json 충돌 → 봇 값으로 맞춤")
-    pr = git("push")
-    if pr.returncode != 0:
-        log("push 실패:", ((pr.stderr or "") or (pr.stdout or "")).strip()[:200])
-    return True
+    data = prev if same else {
+        "generated_at": datetime.now(KST).isoformat(timespec="minutes"),
+        "machines": [m[0] for m in MACHINES], "transactions": tx, "stock": STOCK, "daily": daily}
+    PUSH_PENDING = True
+    for _ in range(2):
+        # pull 뒤에도 다시 씀 → 깃이 두 버전을 섞어 놓는 일이 없게
+        with open(DATA_PATH, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        git("add", "docs/data.json")
+        c = git("commit", "-m", "매출/재고 갱신 [skip ci]", "--", "docs/data.json")
+        out = (c.stdout or "") + (c.stderr or "")
+        if c.returncode != 0 and git("diff", "HEAD", "--quiet", "--", "docs/data.json").returncode != 0:
+            log("commit 실패 → 다음 주기에 다시:", out.strip()[:300]); return False
+        pr = git("push")
+        if pr.returncode == 0:
+            PUSH_PENDING = False
+            return not same or "Everything up-to-date" not in (pr.stderr or "")
+        if not _pull(): break      # 깃허브에 새 내용이 있으면 받고 한 번 더
+    log("push 실패 → 다음 주기에 다시:", ((pr.stderr or "") or (pr.stdout or "")).strip()[:300])
+    return False
+
+
+STOCK_MAX = load_max()   # GUI 로 켜도 저장된 최대치를 이어서 씀 (전에는 켤 때마다 초기화됐음)
 
 
 def main():
